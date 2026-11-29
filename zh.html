@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>废土冒险电子规则书</title>
+<a id="open" href="./?lang=zh">打开中文规则书</a>
+<script>
+const url = new URL(location.href);
+url.pathname = url.pathname.replace(/\/zh(?:\.html)?\/?$/, location.protocol === 'file:' ? '/index.html' : '/');
+if (url.searchParams.get('lang') !== 'en') url.searchParams.set('lang', 'zh');
+document.getElementById('open').href = url.href;
+location.replace(url.href);
+</script></html>
