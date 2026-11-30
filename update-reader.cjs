@@ -10,6 +10,8 @@ const filename = path.join(root, 'index.html');
 let source = fs.readFileSync(filename, 'utf8');
 const ui = fs.readFileSync(path.join(root, 'reader-ui-hotfix.css'), 'utf8');
 const highlights = fs.readFileSync(path.join(root, 'reader-highlights.css'), 'utf8');
+const layoutCss = fs.readFileSync(path.join(root, 'reader-layout.css'), 'utf8');
+const layout = require('./reader-layout.cjs');
 const packedTag = /(<script[^>]*id="packed-editions"[^>]*>)([\s\S]*?)<\/script>/;
 const dataTag = /(<script id="rulebook-data"[^>]*>)([\s\S]*?)<\/script>/;
 function embedStyle(html, id, css) {
@@ -37,14 +39,20 @@ for (const lang of ['en', 'zh']) {
     .replaceAll('V1.0.2.html', 'V1.0.3 Hotfix.html');
   edition = embedStyle(edition, 'reader-ui-hotfix', ui);
   edition = embedStyle(edition, 'reader-highlight-style', highlights);
+  edition = layout(edition, lang);
+  edition = embedStyle(edition, 'reader-layout-style', layoutCss);
   // Both the outer fallback and iframe reader use exactly the same palette.
   edition = edition.replace("const crtStyles=$('crt-style').outerHTML;",
     "const crtStyles=$('crt-style').outerHTML+$('reader-highlight-style').outerHTML;");
+  edition = edition.replace("const crtStyles=$('crt-style').outerHTML+$('reader-highlight-style').outerHTML;",
+    "const crtStyles=$('crt-style').outerHTML+$('reader-highlight-style').outerHTML+$('reader-layout-style').outerHTML;");
   edition = edition.replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix');
+  edition = edition.replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1');
   editions[lang] = gzipSync(Buffer.from(edition), {level:9}).toString('base64');
 }
 source = source.replace(packedTag, () => packed[1]+JSON.stringify(editions)+'</script>')
   .replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix')
+  .replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1')
   .replace('V1.0.2</title>', 'V1.0.3 Hotfix</title>');
 fs.writeFileSync(filename, source);
 // Keep the legacy offline-only host worker in sync as well. The production
@@ -53,6 +61,7 @@ const workerFile = path.join(root, 'sw.js');
 const worker = fs.readFileSync(workerFile, 'utf8')
   .replaceAll('\r\n', '\n')
   .replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix')
+  .replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1')
   .replace("version:'1.0.2'", "version:'1.0.3'");
 fs.writeFileSync(workerFile, worker);
 console.log('Updated both packed readers to V1.0.3 Hotfix.');

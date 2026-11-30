@@ -1,0 +1,139 @@
+/* A reading workspace: identity and search above, history beside the chapter.
+   Compact screens place the navigation at the bottom for one-handed use. */
+@media screen {
+  #reader-masthead {
+    display:flex;
+    align-items:center;
+    gap:28px;
+    flex-shrink:0;
+    padding:16px 24px;
+    border-bottom:1px solid var(--edge);
+    background:var(--shell-bg);
+  }
+  .reader-brand { display:flex; align-items:center; gap:12px; min-width:0; }
+  .reader-emblem {
+    display:grid; place-items:center;
+    flex:0 0 42px; width:42px; height:42px;
+    border:1px solid var(--edge); border-radius:6px;
+    font:30px/1 system-ui; color:var(--shell-text);
+  }
+  .reader-brand-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .reader-kicker { font-size:12px; line-height:1.4; letter-spacing:.08em; opacity:.65; }
+  .reader-brand strong { font-size:19px; font-weight:650; line-height:1.3; white-space:nowrap; }
+  #reader-masthead #desktop-search-slot { display:flex; flex:1; max-width:640px; min-width:120px; margin-inline:auto; }
+  #reader-masthead #top-search {
+    display:flex; align-items:center; flex:1;
+    width:100%; min-width:0; height:46px; margin:0;
+    border:1px solid var(--edge); border-radius:6px;
+    background:var(--pane-bg);
+  }
+  #reader-masthead #top-query { min-width:0; height:44px; padding:0 14px; font-size:16px; }
+  #reader-masthead #top-search-button { min-width:46px; width:46px; min-height:44px; height:44px; padding:0; border-radius:4px; }
+  #reader-masthead .toolbar-languages { display:flex; align-items:center; gap:8px; flex-shrink:0; margin:0; }
+  #reader-masthead :is(#language-toggle,#settings-toggle) {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-width:44px; min-height:44px; padding:8px 12px;
+    border:1px solid var(--edge); border-radius:6px;
+    background:var(--pane-bg); color:var(--shell-text);
+    font:inherit; font-size:14px; text-decoration:none; white-space:nowrap;
+    touch-action:manipulation;
+  }
+  #reader-masthead :is(#language-toggle,#settings-toggle):hover { background:var(--hover); }
+  #toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:16px; padding:8px 24px; min-height:62px; }
+  .reader-context { display:flex; flex:1; min-width:0; align-items:baseline; gap:12px; }
+  .reader-context strong { font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #reading-navigation { display:flex; gap:8px; flex-wrap:wrap; }
+  #reading-navigation > button {
+    display:inline-flex; justify-content:center; align-items:center;
+    min-width:64px; min-height:44px; padding:8px 14px;
+    border:1px solid var(--edge); border-radius:5px;
+    background:var(--pane-bg); color:inherit;
+    font:inherit; font-size:14px; line-height:1.5;
+    touch-action:manipulation;
+  }
+  #reading-navigation > #sidebar-toggle { display:none; }
+  #reading-navigation > button:hover:not(:disabled) { background:var(--hover); }
+  #reading-navigation > button:disabled { opacity:.38; }
+  #mobile-search-dock { display:none!important; }
+  #sidebar { padding:0 12px 24px; }
+  .sidebar-heading { align-items:center; padding:23px 8px 19px; margin-bottom:12px; }
+  .sidebar-heading strong { font-size:16px; letter-spacing:.04em; }
+  .tree-row { border-radius:4px; }
+  #tree > li[aria-expanded] > .tree-row { margin-top:10px; background:transparent; }
+  #tree > li > .tree-row > .tree-link { font-size:15px; }
+  .tree-link { font-size:14px; line-height:1.6; padding:8px 6px; }
+  #tree ul { margin-left:12px; padding-left:12px; }
+  #reader-settings-meta { border-top:1px solid var(--edge); margin-top:20px; padding-top:18px; }
+  #reader-settings-meta h3 { font-size:16px; margin:0 0 8px; }
+  #reader-settings-meta p { margin:0; font-size:14px; line-height:1.6; opacity:.75; }
+  #reader-settings-meta #app-version { text-align:left; margin-top:16px; font-size:12px; line-height:1.5; }
+  #reader-settings-meta #offline-state { margin:12px 0 0; text-align:left; font-size:14px; line-height:1.6; opacity:1; }
+  #reader-settings-meta #offline-state[hidden] { display:none; }
+  #reader-settings-meta #offline-state button {
+    min-width:44px; min-height:44px; padding:8px 14px;
+    border:1px solid var(--edge); border-radius:5px;
+    color:inherit; background:var(--shell-bg); font:inherit;
+  }
+  html[data-theme="fallout"] #reader-masthead { background-image:var(--scanlines); }
+  html[data-theme="fallout"] :is(.reader-brand,#reading-navigation,.reader-context) {
+    font-family:ui-monospace,"SFMono-Regular",Consolas,"PingFang SC","Microsoft YaHei",monospace;
+  }
+  html[data-theme="fallout"] :is(.reader-brand strong,.reader-emblem,#reader-current-page) { color:var(--phosphor); }
+  html[data-theme="fallout"] .reader-emblem { background:#102216; text-shadow:0 0 12px #83f78b3d; }
+  html[data-theme="fallout"] #reading-navigation > #home { border-color:#54855a; background:#132b1b; color:var(--phosphor); }
+  html.reader-host body { max-width:90ch; margin:0 auto; padding:32px clamp(20px,4vw,48px); }
+  html.reader-host body.home-page { max-width:84em; }
+  html.reader-host h1 { font-size:28px; line-height:1.4; margin-top:8px; margin-bottom:24px; }
+  html.reader-host .crumb { margin-top:0; }
+  html.reader-host .children { padding:18px 20px; margin-bottom:28px; border-radius:0 5px 5px 0; }
+  html.reader-host .source { line-height:1.7; }
+  html:not(.reader-ready) #app-shell > #reader-masthead { display:flex!important; }
+  html:not(.reader-ready) #toolbar { display:none!important; }
+  html:not(.reader-ready) #reader-masthead #desktop-search-slot { display:none; }
+}
+@media screen and (max-width:820px), screen and (max-width:1100px) and (max-height:600px) {
+  #reader-masthead { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 8px; padding:12px; order:0; }
+  .reader-brand { gap:9px; grid-column:1; grid-row:1; }
+  .reader-emblem { flex-basis:36px; width:36px; height:36px; font-size:27px; border-radius:4px; }
+  .reader-brand strong { font-size:17px; overflow:hidden; text-overflow:ellipsis; }
+  .reader-kicker { font-size:12px; letter-spacing:0; }
+  .reader-brand-copy { gap:3px; }
+  #reader-masthead .toolbar-languages { gap:8px; grid-column:2; grid-row:1; }
+  #reader-masthead :is(#language-toggle,#settings-toggle) { min-width:44px; min-height:44px; padding:8px; font-size:16px; border-radius:4px; }
+  .settings-button-label { display:none; }
+  #reader-masthead #desktop-search-slot { grid-column:1/-1; grid-row:2; width:100%; max-width:none; min-width:0; margin:0; }
+  #reader-masthead #top-search { height:48px; border-radius:5px; }
+  #reader-masthead #top-query { height:46px; padding-inline:12px; }
+  #reader-masthead #top-search-button { min-width:46px; height:46px; }
+  #workspace { order:1; }
+  #toolbar { order:2; flex-shrink:0; min-height:64px; padding:8px 12px; border-top:1px solid var(--edge); border-bottom:0; gap:0; z-index:25; }
+  #toolbar .reader-context { display:none; }
+  #reading-navigation { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; width:100%; }
+  #reading-navigation > button,
+  #reading-navigation > #sidebar-toggle { display:flex; min-width:44px; min-height:44px; padding:8px 4px; font-size:16px; line-height:1.5; white-space:normal; }
+  #reading-navigation > #sidebar-toggle[aria-expanded="true"] { background:var(--selection); border-color:currentColor; }
+  #sidebar { width:min(88vw,360px); padding:0 10px 18px; }
+  .sidebar-heading { padding:20px 8px 16px; }
+  .tree-link, #tree > li > .tree-row > .tree-link { font-size:16px; }
+  #settings-dialog { inset:0; margin:auto; max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px); }
+  html.reader-host body { max-width:100%; padding:20px 20px 32px; }
+  html.reader-host h1 { font-size:26px; margin:7px 0 22px; }
+  html.reader-host .children { padding:14px 16px; margin:18px 0 24px; }
+  html.reader-host .crumb { font-size:13px; }
+}
+@media screen and (max-width:350px) {
+  #reader-masthead { padding:10px; }
+  .reader-emblem { display:none; }
+  .reader-brand strong { font-size:16px; }
+  .reader-kicker { font-size:12px; letter-spacing:0; }
+  html.reader-host body { padding-inline:16px; }
+}
+@media screen and (orientation:landscape) and (max-height:600px) {
+  #reader-masthead { display:flex; flex-wrap:wrap; padding:8px 12px; gap:8px 16px; }
+  #reader-masthead #desktop-search-slot { flex:1 1 240px; width:auto; max-width:520px; order:0; }
+  #reader-masthead .toolbar-languages { margin-left:auto; }
+  .reader-brand-copy .reader-kicker { display:none; }
+  #toolbar { min-height:60px; padding-block:6px; }
+  #reading-navigation { max-width:540px; margin-inline:auto; }
+}
+@media print { #reader-masthead { display:none!important; } }
