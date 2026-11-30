@@ -25,6 +25,9 @@ if (!packed) throw new Error('Missing bilingual editions');
 const editions = JSON.parse(packed[2]);
 for (const lang of ['en', 'zh']) {
   let edition = gunzipSync(Buffer.from(editions[lang], 'base64')).toString('utf8');
+  // This is a missile terminology correction. Keep bombs, warheads and eggs
+  // distinct; replace the same phrase in body, search index and static fallback.
+  if (lang === 'zh') edition = edition.replaceAll('巴利火导弹', '野火导弹');
   const data = edition.match(dataTag);
   if (!data) throw new Error('Missing '+lang+' reader data');
   const book = JSON.parse(data[2]);
@@ -49,12 +52,14 @@ for (const lang of ['en', 'zh']) {
   edition = edition.replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix');
   edition = edition.replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1');
   edition = edition.replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2');
+  edition = edition.replaceAll('bilingual-inline-v1-0-3-layout-r2', 'bilingual-inline-v1-0-3-terms-r1');
   editions[lang] = gzipSync(Buffer.from(edition), {level:9}).toString('base64');
 }
 source = source.replace(packedTag, () => packed[1]+JSON.stringify(editions)+'</script>')
   .replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix')
   .replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1')
   .replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2')
+  .replaceAll('bilingual-inline-v1-0-3-layout-r2', 'bilingual-inline-v1-0-3-terms-r1')
   .replace('V1.0.2</title>', 'V1.0.3 Hotfix</title>');
 fs.writeFileSync(filename, source);
 // Keep the legacy offline-only host worker in sync as well. The production
@@ -65,6 +70,7 @@ const worker = fs.readFileSync(workerFile, 'utf8')
   .replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix')
   .replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1')
   .replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2')
+  .replaceAll('bilingual-inline-v1-0-3-layout-r2', 'bilingual-inline-v1-0-3-terms-r1')
   .replace("version:'1.0.2'", "version:'1.0.3'");
 fs.writeFileSync(workerFile, worker);
 console.log('Updated both packed readers to V1.0.3 Hotfix.');
