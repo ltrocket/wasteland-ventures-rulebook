@@ -9,7 +9,7 @@ module.exports = function layout(edition, lang) {
     current:'NOW READING', title:'Rulebook', offline:'Offline reading',
     offlineNote:'Save the complete rulebook to read without a connection.'
   } : {
-    name:'废土冒险', archive:'WASTELAND ARCHIVE', language:'EN',
+    name:'废土冒险', archive:'WASTELAND VENTURES', language:'EN',
     settings:'设置', index:'目录', back:'返回', next:'前进', home:'首页',
     navigation:'阅读导航', search:'搜索全书', placeholder:'查找规则、装备、能力…',
     current:'当前章节', title:'规则书', offline:'离线阅读',

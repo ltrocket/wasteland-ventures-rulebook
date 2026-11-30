@@ -48,11 +48,13 @@ for (const lang of ['en', 'zh']) {
     "const crtStyles=$('crt-style').outerHTML+$('reader-highlight-style').outerHTML+$('reader-layout-style').outerHTML;");
   edition = edition.replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix');
   edition = edition.replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1');
+  edition = edition.replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2');
   editions[lang] = gzipSync(Buffer.from(edition), {level:9}).toString('base64');
 }
 source = source.replace(packedTag, () => packed[1]+JSON.stringify(editions)+'</script>')
   .replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix')
   .replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1')
+  .replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2')
   .replace('V1.0.2</title>', 'V1.0.3 Hotfix</title>');
 fs.writeFileSync(filename, source);
 // Keep the legacy offline-only host worker in sync as well. The production
@@ -62,6 +64,7 @@ const worker = fs.readFileSync(workerFile, 'utf8')
   .replaceAll('\r\n', '\n')
   .replaceAll('bilingual-inline-v1-0-r9', 'bilingual-inline-v1-0-3-hotfix')
   .replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1')
+  .replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2')
   .replace("version:'1.0.2'", "version:'1.0.3'");
 fs.writeFileSync(workerFile, worker);
 console.log('Updated both packed readers to V1.0.3 Hotfix.');
