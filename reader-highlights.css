@@ -1,61 +1,83 @@
-/* V1.0.3 Hotfix: category colours over the active paper or terminal surface. */
+/* Annotation colours come from the active reader theme, including in links. */
 @media screen {
   :root {
     --highlight-opacity: 20%;
   }
 
-  /* Keep text fully opaque; only the background tint uses the shared alpha.
-     The explicit host specificity also overrides the retained light palette
-     when the reader surface itself uses the Fallout theme. */
+  .stat-str { --annotation-ink: var(--ink-str); }
+  .stat-per { --annotation-ink: var(--ink-per); }
+  .stat-end { --annotation-ink: var(--ink-end); }
+  .stat-cha { --annotation-ink: var(--ink-cha); }
+  .stat-int { --annotation-ink: var(--ink-int); }
+  .stat-agi { --annotation-ink: var(--ink-agi); }
+  .stat-lck { --annotation-ink: var(--ink-lck); }
+  .stat-ap { --annotation-ink: var(--ink-ap); }
+  .stat-hp { --annotation-ink: var(--ink-hp); }
+  .stat-dt { --annotation-ink: var(--ink-dt); }
+  .stat-fatigue { --annotation-ink: var(--ink-fatigue); }
+  .stat-potency { --annotation-ink: var(--ink-potency); }
+  .stat-damage { --annotation-ink: var(--ink-damage); }
+  .stat-xp { --annotation-ink: var(--ink-xp); }
+  .stat-area { --annotation-ink: var(--ink-area); }
+  .stat-mew { --annotation-ink: var(--ink-mew); }
+  .stat-role { --annotation-ink: var(--ink-role); }
+  .stat-special { --annotation-ink: var(--ink-special); }
+  .rule-value { --annotation-ink: var(--ink-value); }
+  .rule-risk { --annotation-ink: var(--ink-risk); }
+  .rule-condition { --annotation-ink: var(--ink-condition); }
+  .ref-note { --annotation-ink: var(--ink-note); }
+  .search-hit { --annotation-ink: var(--ink-search); }
+
+  /* Explicit foregrounds override the old link-strong inheritance rule.
+     Text stays opaque; only its category background receives the shared tint. */
   html:root.reader-host[data-theme] :is(
-    .rule-value, .rule-risk, .rule-condition, .rule-ref, .ref-note, .search-hit,
+    .rule-value, .rule-risk, .rule-condition, .ref-note, .search-hit,
     .stat-str, .stat-per, .stat-end, .stat-cha, .stat-int, .stat-agi, .stat-lck,
     .stat-ap, .stat-hp, .stat-dt, .stat-fatigue, .stat-potency, .stat-damage,
     .stat-xp, .stat-area, .stat-mew, .stat-role, .stat-special
   ),
-  html:root #static-fallback :is(
-    .rule-value, .rule-risk, .rule-condition, .rule-ref, .ref-note, .search-hit,
+  html:root:not(.reader-host) #static-fallback :is(
+    .rule-value, .rule-risk, .rule-condition, .ref-note, .search-hit,
     .stat-str, .stat-per, .stat-end, .stat-cha, .stat-int, .stat-agi, .stat-lck,
     .stat-ap, .stat-hp, .stat-dt, .stat-fatigue, .stat-potency, .stat-damage,
     .stat-xp, .stat-area, .stat-mew, .stat-role, .stat-special
   ) {
+    color: var(--annotation-ink);
     background-color: color-mix(in srgb, currentColor var(--highlight-opacity), transparent);
   }
 
-  /* Annotated links already contain a coloured chip. Tint that chip once,
-     rather than stacking two 20% backgrounds beneath the same text. */
-  html:root.reader-host[data-theme] a.rule-ref:has(
-    :is(.rule-value, .rule-risk, .rule-condition, [class^="stat-"], .search-hit)
-  ),
-  html:root #static-fallback a.rule-ref:has(
-    :is(.rule-value, .rule-risk, .rule-condition, [class^="stat-"], .search-hit)
-  ) {
+  /* References use the same ink as other links. Their semantic child chips
+     keep their own colours without a second background underneath them. */
+  html:root.reader-host[data-theme] a,
+  html:root:not(.reader-host) #static-fallback a {
+    color: var(--reader-link);
+  }
+
+  html:root.reader-host[data-theme] a.rule-ref:where(:not(
+    .rule-value, .rule-risk, .rule-condition, .ref-note, .search-hit,
+    .stat-str, .stat-per, .stat-end, .stat-cha, .stat-int, .stat-agi, .stat-lck,
+    .stat-ap, .stat-hp, .stat-dt, .stat-fatigue, .stat-potency, .stat-damage,
+    .stat-xp, .stat-area, .stat-mew, .stat-role, .stat-special
+  )),
+  html:root:not(.reader-host) #static-fallback a.rule-ref:where(:not(
+    .rule-value, .rule-risk, .rule-condition, .ref-note, .search-hit,
+    .stat-str, .stat-per, .stat-end, .stat-cha, .stat-int, .stat-agi, .stat-lck,
+    .stat-ap, .stat-hp, .stat-dt, .stat-fatigue, .stat-potency, .stat-damage,
+    .stat-xp, .stat-area, .stat-mew, .stat-role, .stat-special
+  )) {
     background-color: transparent;
   }
 
-  /* Fallout is a dark surface even when its remembered rule palette is light.
-     Reuse the established dark-palette inks without changing category hues. */
-  html:root.reader-host[data-theme="fallout"] .rule-value {
-    color: #e3d694;
+  html:root.reader-host[data-theme] a:where(:hover, :focus-visible),
+  html:root:not(.reader-host) #static-fallback a:where(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: .15em;
   }
 
-  html:root.reader-host[data-theme="fallout"] .rule-risk {
-    color: #ffb5a7;
-  }
-
-  html:root.reader-host[data-theme="fallout"] .rule-condition {
-    color: #dbc0f6;
-  }
-
-  html:root.reader-host[data-theme="fallout"] .rule-ref {
-    color: #a6d1f2;
-  }
-
-  html:root.reader-host[data-theme="fallout"] .ref-note {
-    color: #e6b2a4;
-  }
-
-  html:root.reader-host[data-theme="fallout"] .search-hit {
-    color: #b1d5ff;
+  /* Preserve solid risk and dotted condition borders while sharing their ink. */
+  html:root.reader-host[data-theme] :is(.rule-risk, .rule-condition),
+  html:root:not(.reader-host) #static-fallback :is(.rule-risk, .rule-condition) {
+    border-bottom-color: color-mix(in srgb, currentColor 60%, transparent);
   }
 }

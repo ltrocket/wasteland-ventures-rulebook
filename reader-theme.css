@@ -1,0 +1,150 @@
+/* One palette per active theme, independent of the preceding theme selection. */
+@media screen {
+  :root {
+    --reader-page:#fdf6e3;
+    --reader-pane:#f1e6cc;
+    --reader-table-head:#eee2c3;
+    --reader-table-row:#fbf3df;
+    --reader-table-alt:#f5ecd4;
+    --reader-ink:#30362f;
+    --reader-heading:#315c6c;
+    --reader-muted:#606553;
+    --reader-link:#285f70;
+    --reader-edge:#c3b28e;
+    --ink-str:#8c2f25;
+    --ink-per:#664c00;
+    --ink-end:#265a37;
+    --ink-cha:#813459;
+    --ink-int:#38499a;
+    --ink-agi:#005760;
+    --ink-lck:#613e8f;
+    --ink-ap:#164e85;
+    --ink-hp:var(--ink-str);
+    --ink-dt:#48505f;
+    --ink-fatigue:#7e3e00;
+    --ink-potency:#693e7e;
+    --ink-damage:#813a26;
+    --ink-xp:var(--ink-per);
+    --ink-area:var(--ink-end);
+    --ink-mew:var(--ink-int);
+    --ink-role:var(--ink-lck);
+    --ink-special:var(--ink-dt);
+    --ink-value:#575020;
+    --ink-risk:#8b3025;
+    --ink-condition:#593783;
+    --ink-note:#794031;
+    --ink-search:#694b06;
+  }
+  :root[data-theme="dark"], :root[data-theme="fallout"] {
+    --reader-page:#1e2734;
+    --reader-pane:#243244;
+    --reader-table-head:#273545;
+    --reader-table-row:#1e2734;
+    --reader-table-alt:#202e3d;
+    --reader-ink:#e3eaf3;
+    --reader-heading:#c6d8e9;
+    --reader-muted:#aebecd;
+    --reader-link:#add0e7;
+    --reader-edge:#465569;
+    --ink-str:#f4b6ad;
+    --ink-per:#e5c568;
+    --ink-end:#9bd3a8;
+    --ink-cha:#f2b3d5;
+    --ink-int:#b9c3ff;
+    --ink-agi:#88d3d7;
+    --ink-lck:#d3bcf6;
+    --ink-ap:#a6c9ff;
+    --ink-dt:#c8d0df;
+    --ink-fatigue:#ffbf70;
+    --ink-potency:#deb9ea;
+    --ink-damage:#f0b99d;
+    --ink-value:#e3d694;
+    --ink-risk:#ffb5a7;
+    --ink-condition:#dbc0f6;
+    --ink-note:#e9bbaf;
+    --ink-search:#e2ce86;
+  }
+  :root[data-theme="fallout"] {
+    --reader-page:#09150d;
+    --reader-pane:#0c1910;
+    --reader-table-head:#17321e;
+    --reader-table-row:#0f2015;
+    --reader-table-alt:#13291a;
+    --reader-ink:#cfdfd1;
+    --reader-heading:#9cf59d;
+    --reader-muted:#a2b9a6;
+    --reader-link:#9cdb9f;
+    --reader-edge:#355b3e;
+  }
+
+  /* The iframe and full static edition use the same surfaces and text colours. */
+  html:root.reader-host[data-theme], html:root #static-fallback {
+    background-color:var(--reader-page);
+    color:var(--reader-ink);
+  }
+  html:root.reader-host[data-theme] body,
+  html:root #static-fallback .sf-page {
+    background-color:var(--reader-page);
+    color:var(--reader-ink);
+  }
+  html:root.reader-host[data-theme="fallout"] body { background-color:transparent; }
+  html:root[data-theme="fallout"] #static-fallback .sf-page { background-image:var(--scanlines); }
+  html:root.reader-host[data-theme] :is(h1,h2,h3,.range-title),
+  html:root #static-fallback :is(h1,h2,h3,.range-title) {
+    color:var(--reader-heading);
+    border-color:var(--reader-edge);
+  }
+  html:root.reader-host[data-theme] h2,
+  html:root #static-fallback h2 {
+    background-color:var(--reader-pane);
+    border-left-color:var(--reader-link);
+  }
+  html:root.reader-host[data-theme] :is(.toc,.children,.quote,.example,.note,.range-figure,.area-guide),
+  html:root #static-fallback :is(.toc,.children,.quote,.example,.note,.range-figure,.area-guide,.sf-mode,#sf-all-pages) {
+    background-color:var(--reader-pane);
+    color:var(--reader-ink);
+    border-color:var(--reader-edge);
+  }
+  html:root.reader-host[data-theme] th,
+  html:root #static-fallback th {
+    background-color:var(--reader-table-head);
+    color:var(--reader-heading);
+    border-color:var(--reader-edge);
+  }
+  html:root.reader-host[data-theme] td,
+  html:root #static-fallback td {
+    background-color:var(--reader-table-row);
+    color:var(--reader-ink);
+    border-color:var(--reader-edge);
+  }
+  html:root.reader-host[data-theme] tr.alt td,
+  html:root #static-fallback tr.alt td { background-color:var(--reader-table-alt); }
+  html:root.reader-host[data-theme] :is(.crumb,.source,.caption,.pager),
+  html:root #static-fallback :is(.crumb,.source,.caption,.pager,.sf-release) {
+    color:var(--reader-muted);
+    border-color:var(--reader-edge);
+  }
+  html:root.reader-host[data-theme] :is(.subpanel,.result),
+  html:root #static-fallback :is(.sf-intro,.sf-page,.subpanel,.result) { border-color:var(--reader-edge); }
+  html:root.reader-host[data-theme] .result p { color:var(--reader-ink); }
+  html:root.reader-host[data-theme] a,
+  html:root #static-fallback a { color:var(--reader-link); }
+  html:root.reader-host[data-theme] a:where(:hover),
+  html:root #static-fallback a:where(:hover) { color:var(--reader-link); }
+
+  /* Secondary chrome text has one intentional muted tone instead of stacking
+     inherited colour and opacity. Diagram image backgrounds remain untouched. */
+  html:root[data-theme] { --settings-accent:var(--reader-link); }
+  html:root :is(.reader-kicker,.sidebar-heading span,.reader-spacing-note),
+  html:root #reader-settings-meta :is(p,#app-version) {
+    color:var(--reader-muted);
+    opacity:1;
+  }
+  html:root #top-query::placeholder { color:var(--reader-muted); opacity:1; }
+  html:root .tree-row.selected { box-shadow:inset 3px 0 var(--reader-link); }
+  html:root :focus-visible { outline-color:var(--reader-link); }
+  html:root #reader-masthead #top-search:focus-within {
+    outline:2px solid var(--reader-link);
+    outline-offset:2px;
+  }
+}

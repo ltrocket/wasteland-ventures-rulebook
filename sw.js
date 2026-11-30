@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'bilingual-inline-v1-0-3-usability-r1';
+const BUILD = 'bilingual-inline-v1-0-3-palette-r1';
 const CACHE = 'wasteland-rules-'+BUILD;
 const SCOPE = self.registration.scope;
 const INDEX = new URL('./', SCOPE).href;
