@@ -84,6 +84,14 @@ function setupOnlineOffline() {
   function ready() {
     text(localize('离线已就绪', 'Offline ready') + ' · v' + book.metadata.version, true);
   }
+  function validStatus(value) {
+    return value?.type === 'RULEBOOK_OFFLINE_STATUS' &&
+      typeof value.release === 'string' && value.release.length > 0 &&
+      typeof value.ready === 'boolean';
+  }
+  function updateReady() {
+    action(localize('新版已就绪，重新加载', 'New version ready. Reload'), () => location.reload());
+  }
   function ask(worker, type, timeout) {
     return new Promise((resolve, reject) => {
       const channel = new MessageChannel();
@@ -111,8 +119,10 @@ function setupOnlineOffline() {
         cacheFull ? 600000 : 12000);
       if (turn !== revision || !label.isConnected) return;
       if (worker !== currentWorker()) { check(); return; }
-      if (result?.type !== 'RULEBOOK_OFFLINE_STATUS' || result.release !== release) {
+      if (!validStatus(result)) {
         action(localize('重试离线组件更新', 'Retry offline update'), connect);
+      } else if (result.release !== release) {
+        updateReady();
       } else if (result.ready) {
         ready();
       } else {
@@ -150,10 +160,11 @@ function setupOnlineOffline() {
   }
   service.addEventListener('controllerchange', () => check());
   service.addEventListener('message', event => {
-    if (label.isConnected && event.source === currentWorker() &&
-        event.data?.type === 'RULEBOOK_OFFLINE_STATUS' && event.data.release === release && event.data.ready) {
+    if (label.isConnected && event.source === currentWorker() && validStatus(event.data) &&
+        (event.data.release !== release || event.data.ready)) {
       ++revision;
-      ready();
+      if (event.data.release !== release) updateReady();
+      else ready();
     }
   });
   connect();

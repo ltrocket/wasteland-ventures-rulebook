@@ -12,6 +12,8 @@ const ui = fs.readFileSync(path.join(root, 'reader-ui-hotfix.css'), 'utf8');
 const highlights = fs.readFileSync(path.join(root, 'reader-highlights.css'), 'utf8');
 const layoutCss = fs.readFileSync(path.join(root, 'reader-layout.css'), 'utf8');
 const layout = require('./reader-layout.cjs');
+const navigation = require('./reader-navigation.cjs');
+const search = require('./reader-search.cjs');
 const packedTag = /(<script[^>]*id="packed-editions"[^>]*>)([\s\S]*?)<\/script>/;
 const dataTag = /(<script id="rulebook-data"[^>]*>)([\s\S]*?)<\/script>/;
 function embedStyle(html, id, css) {
@@ -31,6 +33,7 @@ for (const lang of ['en', 'zh']) {
   const data = edition.match(dataTag);
   if (!data) throw new Error('Missing '+lang+' reader data');
   const book = JSON.parse(data[2]);
+  book.searchScript = search(book.searchScript, lang);
   book.metadata.version = '1.0.3';
   book.metadata.releaseLabel = 'Hotfix';
   for (const page of Object.values(book.pages)) {
@@ -43,6 +46,7 @@ for (const lang of ['en', 'zh']) {
   edition = embedStyle(edition, 'reader-ui-hotfix', ui);
   edition = embedStyle(edition, 'reader-highlight-style', highlights);
   edition = layout(edition, lang);
+  edition = navigation(edition);
   edition = embedStyle(edition, 'reader-layout-style', layoutCss);
   // Both the outer fallback and iframe reader use exactly the same palette.
   edition = edition.replace("const crtStyles=$('crt-style').outerHTML;",
@@ -53,6 +57,7 @@ for (const lang of ['en', 'zh']) {
   edition = edition.replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1');
   edition = edition.replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2');
   edition = edition.replaceAll('bilingual-inline-v1-0-3-layout-r2', 'bilingual-inline-v1-0-3-terms-r1');
+  edition = edition.replaceAll('bilingual-inline-v1-0-3-terms-r1', 'bilingual-inline-v1-0-3-usability-r1');
   editions[lang] = gzipSync(Buffer.from(edition), {level:9}).toString('base64');
 }
 source = source.replace(packedTag, () => packed[1]+JSON.stringify(editions)+'</script>')
@@ -60,6 +65,7 @@ source = source.replace(packedTag, () => packed[1]+JSON.stringify(editions)+'</s
   .replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1')
   .replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2')
   .replaceAll('bilingual-inline-v1-0-3-layout-r2', 'bilingual-inline-v1-0-3-terms-r1')
+  .replaceAll('bilingual-inline-v1-0-3-terms-r1', 'bilingual-inline-v1-0-3-usability-r1')
   .replace('V1.0.2</title>', 'V1.0.3 Hotfix</title>');
 fs.writeFileSync(filename, source);
 // Keep the legacy offline-only host worker in sync as well. The production
@@ -71,6 +77,7 @@ const worker = fs.readFileSync(workerFile, 'utf8')
   .replaceAll('bilingual-inline-v1-0-3-hotfix', 'bilingual-inline-v1-0-3-layout-r1')
   .replaceAll('bilingual-inline-v1-0-3-layout-r1', 'bilingual-inline-v1-0-3-layout-r2')
   .replaceAll('bilingual-inline-v1-0-3-layout-r2', 'bilingual-inline-v1-0-3-terms-r1')
+  .replaceAll('bilingual-inline-v1-0-3-terms-r1', 'bilingual-inline-v1-0-3-usability-r1')
   .replace("version:'1.0.2'", "version:'1.0.3'");
 fs.writeFileSync(workerFile, worker);
 console.log('Updated both packed readers to V1.0.3 Hotfix.');

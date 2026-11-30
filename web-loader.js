@@ -63,6 +63,10 @@
       if (message) {
         const retry = document.createElement('button');
         retry.textContent = '重试 / Retry';
+        // The normal status overlay is passive; this recovery action is not.
+        retry.style.pointerEvents = 'auto';
+        retry.style.minWidth = '44px';
+        retry.style.minHeight = '44px';
         retry.onclick = () => location.reload();
         message.replaceChildren('读取失败 / Could not load the reader. ', retry);
       }
