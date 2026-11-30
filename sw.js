@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'bilingual-inline-v1-0-r9';
+const BUILD = 'bilingual-inline-v1-0-3-hotfix';
 const CACHE = 'wasteland-rules-'+BUILD;
 const SCOPE = self.registration.scope;
 const INDEX = new URL('./', SCOPE).href;
@@ -51,7 +51,7 @@ self.addEventListener('message',event=>{
     const cache = await caches.open(CACHE);
     const files = [INDEX,...ASSETS];
     const ready = (await Promise.all(files.map(url=>cache.match(url)))).every(Boolean);
-    const value = {type:'RULEBOOK_OFFLINE_STATUS',ready,version:'1.0.2',files:files.length,build:BUILD};
+    const value = {type:'RULEBOOK_OFFLINE_STATUS',ready,version:'1.0.3',files:files.length,build:BUILD};
     if (event.ports[0]) event.ports[0].postMessage(value);
     else event.source?.postMessage(value);
   })());

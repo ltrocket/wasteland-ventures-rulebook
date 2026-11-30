@@ -74,5 +74,11 @@
     history.pushState(history.state, '', target);
     render(next);
   };
-  render(language());
+  // Finish parsing before document.open(): a synchronous Chinese-shell render
+  // otherwise appends below the loading message and clips the reader's footer.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => render(language()), {once:true});
+  } else {
+    render(language());
+  }
 })();

@@ -1,0 +1,61 @@
+/* V1.0.3 Hotfix: category colours over the active paper or terminal surface. */
+@media screen {
+  :root {
+    --highlight-opacity: 20%;
+  }
+
+  /* Keep text fully opaque; only the background tint uses the shared alpha.
+     The explicit host specificity also overrides the retained light palette
+     when the reader surface itself uses the Fallout theme. */
+  html:root.reader-host[data-theme] :is(
+    .rule-value, .rule-risk, .rule-condition, .rule-ref, .ref-note, .search-hit,
+    .stat-str, .stat-per, .stat-end, .stat-cha, .stat-int, .stat-agi, .stat-lck,
+    .stat-ap, .stat-hp, .stat-dt, .stat-fatigue, .stat-potency, .stat-damage,
+    .stat-xp, .stat-area, .stat-mew, .stat-role, .stat-special
+  ),
+  html:root #static-fallback :is(
+    .rule-value, .rule-risk, .rule-condition, .rule-ref, .ref-note, .search-hit,
+    .stat-str, .stat-per, .stat-end, .stat-cha, .stat-int, .stat-agi, .stat-lck,
+    .stat-ap, .stat-hp, .stat-dt, .stat-fatigue, .stat-potency, .stat-damage,
+    .stat-xp, .stat-area, .stat-mew, .stat-role, .stat-special
+  ) {
+    background-color: color-mix(in srgb, currentColor var(--highlight-opacity), transparent);
+  }
+
+  /* Annotated links already contain a coloured chip. Tint that chip once,
+     rather than stacking two 20% backgrounds beneath the same text. */
+  html:root.reader-host[data-theme] a.rule-ref:has(
+    :is(.rule-value, .rule-risk, .rule-condition, [class^="stat-"], .search-hit)
+  ),
+  html:root #static-fallback a.rule-ref:has(
+    :is(.rule-value, .rule-risk, .rule-condition, [class^="stat-"], .search-hit)
+  ) {
+    background-color: transparent;
+  }
+
+  /* Fallout is a dark surface even when its remembered rule palette is light.
+     Reuse the established dark-palette inks without changing category hues. */
+  html:root.reader-host[data-theme="fallout"] .rule-value {
+    color: #e3d694;
+  }
+
+  html:root.reader-host[data-theme="fallout"] .rule-risk {
+    color: #ffb5a7;
+  }
+
+  html:root.reader-host[data-theme="fallout"] .rule-condition {
+    color: #dbc0f6;
+  }
+
+  html:root.reader-host[data-theme="fallout"] .rule-ref {
+    color: #a6d1f2;
+  }
+
+  html:root.reader-host[data-theme="fallout"] .ref-note {
+    color: #e6b2a4;
+  }
+
+  html:root.reader-host[data-theme="fallout"] .search-hit {
+    color: #b1d5ff;
+  }
+}

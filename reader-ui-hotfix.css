@@ -1,0 +1,53 @@
+/* V1.0.3: keep desktop geometry; let compact navigation wrap naturally. */
+@media screen and (max-width:820px), screen and (max-width:1100px) and (max-height:600px) {
+  #toolbar {
+    flex-wrap:wrap;
+    gap:8px;
+    padding:8px;
+    min-height:60px;
+  }
+  #toolbar .toolbar-languages {
+    flex-wrap:wrap;
+    gap:8px;
+    max-width:100%;
+    min-width:0;
+  }
+  #toolbar > button,
+  #toolbar #language-toggle,
+  #toolbar #settings-toggle {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    min-width:44px;
+    min-height:44px;
+    height:auto;
+    padding:9px 12px;
+    font-size:1rem;
+    line-height:1.5;
+    touch-action:manipulation;
+  }
+  #settings-dialog {
+    inset:0;
+    margin:auto;
+    max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 2rem);
+    font-size:1rem;
+  }
+  #settings-dialog :is(select, input[type=range], #reader-spacing-reset) {
+    min-width:44px;
+    min-height:44px;
+  }
+  #mobile-search-dock #top-search { min-height:48px; height:auto; }
+  #mobile-search-dock #top-query { min-height:46px; }
+  #mobile-search-dock #top-search-button { min-width:46px; min-height:46px; }
+  #offline-state button {
+    min-width:44px;
+    min-height:44px;
+    padding:8px 12px;
+    font-size:1rem;
+    color:inherit;
+    background:var(--pane-bg);
+    border:1px solid var(--edge);
+    border-radius:3px;
+  }
+}
