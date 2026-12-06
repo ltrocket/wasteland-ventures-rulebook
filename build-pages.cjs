@@ -1,9 +1,9 @@
 'use strict';
-// Build the web reader from the same bilingual file that readers can download.
+// Build online and downloadable offline readers from the base bilingual bundle.
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
-const {gunzipSync} = require('node:zlib');
+const {gunzipSync,gzipSync} = require('node:zlib');
 
 const source = path.resolve(process.argv[2] || '.');
 const out = path.resolve(process.argv[3] || '_site');
@@ -12,13 +12,13 @@ const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
 const runtime = read('online-runtime.js');
 const loader = read('web-loader.js');
 const worker = read('sw-template.js');
-const offline = fs.readFileSync(path.join(source,'index.html'));
-const html = offline.toString('utf8');
+const html = fs.readFileSync(path.join(source,'index.html'),'utf8');
 const digest = createHash('sha256');
-for (const input of [offline,runtime,loader,worker,fs.readFileSync(__filename)]) digest.update(input);
+for (const input of [html,runtime,loader,worker,fs.readFileSync(__filename)]) digest.update(input);
 const release = digest.digest('hex').slice(0,16);
-const build = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
-if (!build) throw new Error('Missing offline reader build');
+const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
+if (!sourceBuild) throw new Error('Missing offline reader build');
+const build = sourceBuild + '-credits-r1';
 fs.mkdirSync(out,{recursive:true});
 const write = (name,data) => fs.writeFileSync(path.join(out,name),data);
 const writeData = (key,value) => {
@@ -42,13 +42,56 @@ for (const [name,encoded] of Object.entries(pictures)) {
 for (const name of ['icons','manifest.webmanifest','manifest-dark.webmanifest','manifest-fallout.webmanifest','zh.html']) {
   fs.cpSync(path.join(source,name),path.join(out,name),{recursive:true});
 }
-write('offline.html',offline);
+
 
 function replaceOnce(text,from,to) {
   const at = text.indexOf(from);
   if (at < 0 || text.indexOf(from,at+from.length) >= 0) throw new Error('Unexpected reader format: '+from.slice(0,90));
   return text.slice(0,at)+to+text.slice(at+from.length);
 }
+
+const upstream = 'https://github.com/Wasteland-Ventures-Group/wasteland-ventures';
+const creditLines = [
+  'Compiled by Waak, Kireanikin, LaPa, Miksu &amp; SourCherry',
+  '10 AP rule basis by Yondalor',
+  'Token HP, Quick Slots &amp; Status rules bases by LZ',
+  'Playtesting and Advice: LZ, Moonlight Grimoire, Mittens, Kittyfluff, Ray_Lionheart, f1r3w4rr10r, Tierney Kelly, Eden, Kendallkun, Pesian, Raven, dumbhat, GODOG, Borealis, Etymologically Correct Filly',
+  'Cover and Graphics: SourCherry, Mir (Character Concept)',
+  'Layout: Waak',
+  'Special thanks to:',
+  'Kkat - for the fanfiction that sprouted a community',
+  'Sunrise - for the original ruleset where all started'
+];
+const creditSource = lang => '<p><a href="'+upstream+'" target="_blank" rel="noopener noreferrer">'+
+  (lang === 'en' ? 'Original English project on GitHub' : '原版英文项目（GitHub）')+'</a></p>';
+const dataTag = /(<script id="rulebook-data"[^>]*>)([\s\S]*?)<\/script>/;
+
+function addUpstreamCredits(edition,lang) {
+  const match = edition.match(dataTag);
+  if (!match) throw new Error('Missing '+lang+' book data');
+  const book = JSON.parse(match[2]);
+  const home = book.pages['home.htm'];
+  const footer = /(<footer class="rulebook-credits">[\s\S]*?<h3>[^<]+<\/h3>)<p lang="en">[\s\S]*?(<br>Version 2\.4\.1[\s\S]*?<\/p>)/;
+  if (!footer.test(home.body)) throw new Error('Missing '+lang+' core credits');
+  home.body = home.body.replace(footer,(_m,heading,version) =>
+    heading + creditSource(lang) + '<p lang="en">' + creditLines.join('<br>') + version);
+  edition = edition.replace(dataTag,()=>match[1]+jsonElement(book)+'</script>');
+
+  const introduction = /(<header class="sf-intro">[\s\S]*?)<\/header>/;
+  if (!introduction.test(edition)) throw new Error('Missing '+lang+' static introduction');
+  return edition.replaceAll(sourceBuild,build).replace(introduction,(_m,header)=>header+
+    '<details><summary>'+(lang==='en'?'Original Core Rules credits':'原版核心规则署名')+'</summary>'+
+    creditSource(lang)+'<p lang="en">'+creditLines.join('<br>')+'</p></details></header>');
+}
+
+const credited = Object.fromEntries(['en','zh'].map(lang=>[lang,
+  addUpstreamCredits(gunzipSync(Buffer.from(editions[lang],'base64')).toString('utf8').replace(/\r\n/g,'\n'),lang)
+]));
+const offlineEditions = Object.fromEntries(Object.entries(credited).map(([lang,edition])=>
+  [lang,gzipSync(edition,{level:9}).toString('base64')]));
+const offline = html.replaceAll(sourceBuild,build).replace(/(<script[^>]*id="packed-editions"[^>]*>)[\s\S]*?<\/script>/,
+  (_m,tag)=>tag+jsonElement(offlineEditions)+'</script>');
+write('offline.html',offline);
 
 // Sections are grouped by subject and bounded in bytes, keeping a first section
 // read useful even when the connection is slow. Page IDs remain the deep-link keys.
@@ -111,8 +154,7 @@ const renderStart = [
 
 let ids,version;
 function slim(lang) {
-  let edition = gunzipSync(Buffer.from(editions[lang],'base64')).toString('utf8').replace(/\r\n/g,'\n');
-  const dataTag = /(<script id="rulebook-data"[^>]*>)([\s\S]*?)<\/script>/;
+  let edition = credited[lang];
   const match = edition.match(dataTag);
   if (!match) throw new Error('Missing '+lang+' book data');
   const book = JSON.parse(match[2]);
@@ -135,4 +177,4 @@ const enFile = writeData('en-shell',slim('en'));
 const entry = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="rulebook-online-release" content="'+release+'"><title>废土冒险电子规则书</title><style>body{background:#08120c;color:#bfeac8;font:1rem system-ui;margin:3rem}</style></head><body><p id="load-status">正在打开规则书…</p><noscript>请在浏览器中启用 JavaScript。Enable JavaScript to use the reader.</noscript><script type="application/json" id="chinese-shell" data-english="'+enFile+'">'+jsonElement(zh)+'</script><script>'+loader+'</script></body></html>';
 write('index.html',entry);
 write('sw.js',worker.replaceAll('__RELEASE_ID__',release).replaceAll('__SOURCE_BUILD__',build).replaceAll('__BOOK_VERSION__',version));
-console.log('Built',version,'for both languages:',ids.split('\n').length,'pages per language; home',Buffer.byteLength(entry),'bytes; full download',offline.length,'bytes.');
+console.log('Built',version,'for both languages:',ids.split('\n').length,'pages per language; home',Buffer.byteLength(entry),'bytes; full download',Buffer.byteLength(offline),'bytes.');
