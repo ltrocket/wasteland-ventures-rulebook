@@ -8,17 +8,22 @@ const {gunzipSync,gzipSync} = require('node:zlib');
 const source = path.resolve(process.argv[2] || '.');
 const out = path.resolve(process.argv[3] || '_site');
 if (source === out) throw new Error('Use a separate output directory');
-const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
+const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8').replace(/\r\n/g,'\n');
 const runtime = read('online-runtime.js');
-const loader = read('web-loader.js');
-const worker = read('sw-template.js');
-const html = fs.readFileSync(path.join(source,'index.html'),'utf8');
+// Sites canonicalizes HTML paths, while Pages serves the filename directly.
+const hostPaths = text => process.argv.includes('--sites') ? text.replaceAll("'offline.html'", "'offline'") : text;
+const loader = hostPaths(read('web-loader.js'));
+const worker = hostPaths(read('sw-template.js'));
+const readerView = read('reader-view.js');
+const readerStyle = read('reader-view.css');
+const html = fs.readFileSync(path.join(source,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const digest = createHash('sha256');
-for (const input of [html,runtime,loader,worker,fs.readFileSync(__filename)]) digest.update(input);
+for (const input of [html,runtime,loader,worker,readerView,readerStyle,read(path.basename(__filename))]) digest.update(input);
 const release = digest.digest('hex').slice(0,16);
 const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
 if (!sourceBuild) throw new Error('Missing offline reader build');
-const build = sourceBuild + '-credits-r1';
+const readerVersion = '1.0.4';
+const build = 'bilingual-inline-v1-0-4-reader-r1';
 fs.mkdirSync(out,{recursive:true});
 const write = (name,data) => fs.writeFileSync(path.join(out,name),data);
 const writeData = (key,value) => {
@@ -75,7 +80,13 @@ function addUpstreamCredits(edition,lang) {
   if (!footer.test(home.body)) throw new Error('Missing '+lang+' core credits');
   home.body = home.body.replace(footer,(_m,heading,version) =>
     heading + creditSource(lang) + '<p lang="en">' + creditLines.join('<br>') + version);
+  book.metadata.version = readerVersion;
+  book.metadata.releaseLabel = lang==='en'?'Digital edition':'电子版';
+  book.metadata.pageCount = Object.keys(book.pages).length;
+  // The live chart has no raster dependency. Keep its source for "Original image".
+  home.body = replaceOnce(home.body,'<div class="image area-guide"><img src=', '<div class="image area-guide"><img data-original=');
   edition = edition.replace(dataTag,()=>match[1]+jsonElement(book)+'</script>');
+  edition = installReader(edition, book.searchScript);
 
   const introduction = /(<header class="sf-intro">[\s\S]*?)<\/header>/;
   if (!introduction.test(edition)) throw new Error('Missing '+lang+' static introduction');
@@ -84,12 +95,40 @@ function addUpstreamCredits(edition,lang) {
     creditSource(lang)+'<p lang="en">'+creditLines.join('<br>')+'</p></details></header>');
 }
 
+// Install once before partitioning. Offline and online readers share the
+// same navigation, typography and search normalization in both languages.
+function installReader(edition, searchScript) {
+  const terms = searchScript.match(/function findRules\(\) \{([\s\S]+?)var results =/);
+  if (!terms) throw new Error('Missing local search normalization');
+  const normalize = replaceOnce(terms[1], "document.getElementById('query').value", 'input');
+  const helpers = 'function lookupTerms(input){'+normalize+'return q;}\n'+readerView;
+  edition = edition.replace('</head>', () => '<style id="reader-view-style">'+readerStyle+'</style></head>');
+  edition = replaceOnce(edition, "$('top-query').value=entry.query||'';selectTree(entry.url);updateButtons();sidebar(false);",
+    "readerView.begin(entry);selectTree(entry.url);updateButtons();sidebar(false);");
+  edition = replaceOnce(edition, "$('reader-layout-style').outerHTML;", "$('reader-layout-style').outerHTML+$('reader-view-style').outerHTML;");
+  edition = replaceOnce(edition, "makeTree(book.navigation,$('tree'));",
+    "makeTree(book.navigation.filter(item=>item.url!=='home.htm'),$('tree'));\n"+helpers);
+  edition = replaceOnce(edition, '// Reader links and shortcuts.', 'readerView.prepare(doc,file,entry);\n  // Reader links and shortcuts.');
+  edition = replaceOnce(edition, 'fitReaderTables();setupOffline();', 'fitReaderTables();readerView.ready(doc,file,entry,fitReaderTables);setupOffline();');
+  edition = replaceOnce(edition, "const opts=options||{},query=String(opts.query||'');",
+    "const opts=options||{},query=String(opts.query||'');\n if(!query&&!opts.force&&readerView.jump(url))return true;");
+  edition = replaceOnce(edition, "navigate('search.htm',{query:text,force:true});", "readerView.search(text);");
+  edition = replaceOnce(edition, "function syncLayout(){const compact=small();", "function syncLayout(){const compact=small();readerView.adapt(compact);");
+  edition = replaceOnce(edition, "String(open||!small())","String(open||(!small()&&!document.body.classList.contains('rv-folded')))");
+  edition = replaceOnce(edition, "String(!compact||document.body.classList.contains('sidebar-open'))","String(compact?document.body.classList.contains('sidebar-open'):!document.body.classList.contains('rv-folded'))");
+  edition = replaceOnce(edition, "$('sidebar-toggle').addEventListener('click',()=>sidebar(!document.body.classList.contains('sidebar-open')));",
+    "$('sidebar-toggle').addEventListener('click',readerView.toggleTree);");
+  edition = replaceOnce(edition, "if(!link)return;\n link.setAttribute('aria-current','page');",
+    "if(!link){const first=visibleTreeLinks()[0]||treeLinks.values().next().value;if(first)first.tabIndex=0;return;}\n link.setAttribute('aria-current','page');");
+  return edition.replaceAll('V1.0.3 Hotfix', 'V'+readerVersion).replaceAll('V1.0.3 · Hotfix','V'+readerVersion);
+}
+
 const credited = Object.fromEntries(['en','zh'].map(lang=>[lang,
   addUpstreamCredits(gunzipSync(Buffer.from(editions[lang],'base64')).toString('utf8').replace(/\r\n/g,'\n'),lang)
 ]));
 const offlineEditions = Object.fromEntries(Object.entries(credited).map(([lang,edition])=>
   [lang,gzipSync(edition,{level:9}).toString('base64')]));
-const offline = html.replaceAll(sourceBuild,build).replace(/(<script[^>]*id="packed-editions"[^>]*>)[\s\S]*?<\/script>/,
+const offline = html.replaceAll(sourceBuild,build).replaceAll(/Wasteland Ventures · V1\.0\.(?:2|3 Hotfix)/g,'Wasteland Ventures · V'+readerVersion).replace(/(<script[^>]*id="packed-editions"[^>]*>)[\s\S]*?<\/script>/,
   (_m,tag)=>tag+jsonElement(offlineEditions)+'</script>');
 write('offline.html',offline);
 
@@ -127,7 +166,7 @@ const renderStart = [
   ' clearTimeout(scrollTimer);',
   " current=entry;const serial=++loadSerial,[file]=entry.url.split('#');",
   " let data=book.pages[file];",
-  " $('top-query').value=entry.query||'';selectTree(entry.url);updateButtons();sidebar(false);",
+  " readerView.begin(entry);selectTree(entry.url);updateButtons();sidebar(false);",
   " const treeTitle=treeLinks.get(entry.url)||treeLinks.get(file);",
   " const sectionTitle=data&&typeof data==='object'?data.title:treeTitle?.textContent||(file==='search.htm'?(document.documentElement.lang.startsWith('en')?'Search results':'搜索结果'):(document.documentElement.lang.startsWith('en')?'Rulebook section':'规则章节'));",
   " document.title=sectionTitle+' · '+book.metadata.name;",
@@ -169,7 +208,7 @@ function slim(lang) {
   const start = edition.indexOf('function setupOffline(){'), end = edition.indexOf('function readStore(',start);
   if (start < 0 || end < start) throw new Error('Missing offline setup');
   edition = edition.slice(0,start)+runtime+'\nfunction setupOffline(){setupOnlineOffline();}\n'+edition.slice(end);
-  edition = replaceOnce(edition,"function render(entry){\n clearTimeout(scrollTimer);\n current=entry;const serial=++loadSerial,[file]=entry.url.split('#'),data=book.pages[file];",renderStart);
+  edition = replaceOnce(edition,"function render(entry){\n clearTimeout(scrollTimer);\n current=entry;const serial=++loadSerial,[file]=entry.url.split('#'),data=book.pages[file];\n readerView.begin(entry);selectTree(entry.url);updateButtons();sidebar(false);",renderStart);
   return edition;
 }
 const zh = slim('zh');
