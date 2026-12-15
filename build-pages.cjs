@@ -22,8 +22,8 @@ for (const input of [html,runtime,loader,worker,readerView,readerStyle,read(path
 const release = digest.digest('hex').slice(0,16);
 const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
 if (!sourceBuild) throw new Error('Missing offline reader build');
-const readerVersion = '1.0.5';
-const build = 'bilingual-inline-v1-0-5-type-r1';
+const readerVersion = '1.0.6';
+const build = 'bilingual-inline-v1-0-6-navigation-r1';
 fs.mkdirSync(out,{recursive:true});
 const write = (name,data) => fs.writeFileSync(path.join(out,name),data);
 const writeData = (key,value) => {
@@ -167,6 +167,7 @@ const renderStart = [
   " current=entry;const serial=++loadSerial,[file]=entry.url.split('#');",
   " let data=book.pages[file];",
   " readerView.begin(entry);selectTree(entry.url);updateButtons();sidebar(false);",
+  " setupOffline();",
   " const treeTitle=treeLinks.get(entry.url)||treeLinks.get(file);",
   " const sectionTitle=data&&typeof data==='object'?data.title:treeTitle?.textContent||(file==='search.htm'?(document.documentElement.lang.startsWith('en')?'Search results':'搜索结果'):(document.documentElement.lang.startsWith('en')?'Rulebook section':'规则章节'));",
   " document.title=sectionTitle+' · '+book.metadata.name;",
@@ -177,7 +178,7 @@ const renderStart = [
   "  try { data=await loadOnlinePage(file); }",
   "  catch {",
   "   if(serial!==loadSerial||!frame.isConnected)return;",
-  "   if(await window.openSavedRulebook(english?'en':'zh'))return;",
+  "   if(await window.openSavedRulebook(english?'en':'zh',()=>serial===loadSerial&&frame.isConnected))return;",
   "   if(serial!==loadSerial||!frame.isConnected)return;",
   "   readerReady();notice.textContent='';frame.onload=null;",
   "   const prompt=english?'Could not load this section.':'暂时无法读取这一节。';",
@@ -215,5 +216,9 @@ const zh = slim('zh');
 const enFile = writeData('en-shell',slim('en'));
 const entry = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="rulebook-online-release" content="'+release+'"><title>废土冒险电子规则书</title><style>body{background:#08120c;color:#bfeac8;font:1rem system-ui;margin:3rem}</style></head><body><p id="load-status">正在打开规则书…</p><noscript>请在浏览器中启用 JavaScript。Enable JavaScript to use the reader.</noscript><script type="application/json" id="chinese-shell" data-english="'+enFile+'">'+jsonElement(zh)+'</script><script>'+loader+'</script></body></html>';
 write('index.html',entry);
+// Old service workers intercept index and previous-offline, but not reader.html.
+// All three URLs boot the same reader and keep the original language and hash.
+write('reader.html',entry);
+write('previous-offline.html',entry);
 write('sw.js',worker.replaceAll('__RELEASE_ID__',release).replaceAll('__SOURCE_BUILD__',build).replaceAll('__BOOK_VERSION__',version));
 console.log('Built',version,'for both languages:',ids.split('\n').length,'pages per language; home',Buffer.byteLength(entry),'bytes; full download',Buffer.byteLength(offline),'bytes.');

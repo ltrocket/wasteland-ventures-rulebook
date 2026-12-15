@@ -10,6 +10,7 @@ const cacheName = cachePrefix + RELEASE;
 const indexUrl = scoped('./');
 const offlineUrl = scoped('offline.html');
 const previousOfflineUrl = scoped('previous-offline.html');
+const englishShell = scoped('wv-'+RELEASE+'-en-shell.json');
 const shellAssets = [
   'manifest.webmanifest', 'manifest-dark.webmanifest', 'manifest-fallout.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
@@ -93,6 +94,12 @@ async function upgradeCaches() {
       if (owned.length && !(await previous.keys()).length) await caches.delete(name);
     }
   }
+  // The retained book supplies data only. Keep both current interfaces
+  // available for readers who saved a complete bilingual copy previously.
+  if (hasFullBook && !await current.match(englishShell)) {
+    try { await current.put(englishShell,await fetchAsset(new Request(englishShell))); }
+    catch { /* A later language switch can fetch it on demand. */ }
+  }
 }
 
 self.addEventListener('activate', event => event.waitUntil((async () => {
@@ -100,7 +107,7 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
   await self.clients.claim();
 })()));
 
-const status = ready => ({type:'RULEBOOK_OFFLINE_STATUS', ready, version:VERSION, build:BUILD, release:RELEASE});
+const status = ready => ({type:'RULEBOOK_OFFLINE_STATUS', ready, version:VERSION, build:BUILD, release:RELEASE, currentReader:true});
 
 async function storeFullBook(cache) {
   const url = new URL(offlineUrl);
@@ -142,13 +149,21 @@ self.addEventListener('message', event => {
       result = {...status(false), error:error.message};
     }
     (event.ports[0] || event.source)?.postMessage(result);
+    // Legacy tabs ask for status on controllerchange. Only migrate the
+    // stranded top-level reader, leaving normal tabs and other sites alone.
+    const client = event.source;
+    if (type === 'RULEBOOK_OFFLINE_STATUS' && client?.frameType === 'top-level' &&
+        client.url.split(/[?#]/)[0] === previousOfflineUrl) {
+      const old = new URL(client.url);
+      await client.navigate(indexUrl + old.search + old.hash).catch(()=>{});
+    }
   })());
 });
 
 async function openReader(request) {
   const cache = await caches.open(cacheName);
   if (self.navigator.onLine === false) {
-    const full = await cache.match(offlineUrl) || await cache.match(previousOfflineUrl);
+    const full = await cache.match(offlineUrl);
     if (full) return full;
   }
   // Shell and worker carry the same release ID and are installed together.
@@ -159,7 +174,7 @@ async function openReader(request) {
 
 async function visitedAsset(request) {
   const cache = await caches.open(cacheName);
-  const saved = await cache.match(request);
+  const saved = request.cache !== 'reload' && await cache.match(request);
   if (saved) return saved;
   const response = await fetchAsset(request);
   await cache.put(request, response.clone()).catch(() => {});
@@ -173,9 +188,10 @@ self.addEventListener('fetch', event => {
   const path = url.pathname.slice(scope.pathname.length);
   if (path === 'offline.html') {
     event.respondWith(fullBook());
-  } else if (path === 'previous-offline.html') {
-    event.respondWith(caches.open(cacheName).then(async cache =>
-      (await cache.match(previousOfflineUrl)) || new Response('Previous offline rulebook unavailable', {status:404})));
+  } else if (path === 'previous-offline.html' && request.mode === 'navigate') {
+    const target = new URL(indexUrl);
+    target.search = url.search;
+    event.respondWith(Response.redirect(target.href));
   } else if (request.mode === 'navigate' && /^(?:en|zh)(?:\.html)?\/?$/.test(path)) {
     const target = new URL(indexUrl);
     target.search = url.search;

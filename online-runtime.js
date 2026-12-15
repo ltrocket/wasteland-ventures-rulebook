@@ -1,19 +1,43 @@
 const onlineGroups = new Map();
 let onlineSearchIndex;
 
-async function readOnlineJson(filename) {
-  const response = await fetch(new URL(filename, document.baseURI));
-  if (!response.ok || /text\/html/i.test(response.headers.get('Content-Type') || '')) {
-    throw new Error('Rulebook data unavailable: ' + filename);
-  }
-  return response.json();
+// If an earlier edition is all the reader has saved, recover its chapter data
+// inside the current view. Never navigate to or execute the older app shell.
+let archiveData;
+async function readArchive() {
+  if (archiveData) return archiveData;
+  const root = new URL('./',location.href);
+  const cacheName = 'wasteland-reader-'+root.pathname+':'+book.online.release;
+  const saved = await caches.match(new URL('previous-offline.html',root).href,{cacheName});
+  if (!saved) throw new Error('No saved archive');
+  const text = await saved.text();
+  const lang = document.documentElement.lang.startsWith('en')?'en':'zh';
+  const packed = JSON.parse(text.match(/<script[^>]*id="packed-editions"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  const bytes = Uint8Array.from(atob(packed[lang]),ch=>ch.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const edition = await new Response(stream).text();
+  const {pages,searchData} = JSON.parse(edition.match(/<script id="rulebook-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  const images = JSON.parse(text.match(/<script[^>]*id="packed-images"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  archiveData = {pages,searchData,images};
+  return archiveData;
+}
+
+async function archivedPage(file) {
+  const {pages,images} = await readArchive();
+  const page = pages[file];
+  if (typeof page?.body !== 'string' || typeof page.title !== 'string') throw new Error('Missing saved section');
+  const body = page.body.replace(/images\/[\w-]+\.(png|jpe?g|webp|gif)/gi,(name,ext)=>
+    images[name]?'data:image/'+ext.replace('jpg','jpeg')+';base64,'+images[name]:name);
+  const note = document.documentElement.lang.startsWith('en')
+    ? 'Showing a previously saved copy of this section.' : '本节暂时显示上次保存的离线内容。';
+  return {...page,body:'<p class="caption" role="status">'+note+'</p>'+body};
 }
 
 function loadOnlineGroup(group) {
   if (!onlineGroups.has(group)) {
     const filename = book.online.groups[group];
     if (!filename) throw new Error('Unknown rulebook section: ' + group);
-    const promise = readOnlineJson(filename).then(pages => {
+    const promise = window.readRulebookJson(filename).then(pages => {
       const entries = Object.entries(pages);
       if (!entries.length || !entries.every(([key, page]) => book.pages[key] === group &&
           typeof page?.title === 'string' && typeof page.body === 'string')) {
@@ -29,12 +53,14 @@ function loadOnlineGroup(group) {
 function loadOnlineSearch() {
   if (!onlineSearchIndex) {
     const parts = [].concat(book.online.search);
-    onlineSearchIndex = Promise.all(parts.map(readOnlineJson)).then(records => {
+    onlineSearchIndex = Promise.all(parts.map(window.readRulebookJson)).then(records => {
       if (!records.every(Array.isArray)) throw new Error('Invalid rulebook search index');
       book.searchData = records.flat();
-    }).catch(error => {
+    }).catch(async error => {
       onlineSearchIndex = undefined;
-      throw error;
+      const archive = await readArchive().catch(()=>null);
+      if (!Array.isArray(archive?.searchData)) throw error;
+      book.searchData = archive.searchData;
     });
   }
   return onlineSearchIndex;
@@ -46,7 +72,8 @@ async function loadOnlinePage(file) {
   if (typeof group === 'string') tasks.push(loadOnlineGroup(group));
   // A directly bookmarked blank search page also has its own working search form.
   if (file === 'search.htm') tasks.push(loadOnlineSearch());
-  await Promise.all(tasks);
+  try { await Promise.all(tasks); }
+  catch { return archivedPage(file); }
   const page = book.pages[file];
   if (!page || typeof page !== 'object') throw new Error('Missing rulebook page: ' + file);
   return page;
