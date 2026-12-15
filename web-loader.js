@@ -29,7 +29,7 @@
       const info = await new Promise(resolve => {
         timer = setTimeout(()=>resolve(null),1800);
         channel.port1.onmessage = event => resolve(event.data);
-        worker.postMessage({type:'RULEBOOK_OFFLINE_STATUS'},[channel.port2]);
+        worker.postMessage({type:'RULEBOOK_OFFLINE_STATUS',release},[channel.port2]);
       });
       if (!stillCurrent() || worker !== service.controller ||
           info?.type !== 'RULEBOOK_OFFLINE_STATUS' || !info.release) return false;

@@ -149,10 +149,10 @@ self.addEventListener('message', event => {
       result = {...status(false), error:error.message};
     }
     (event.ports[0] || event.source)?.postMessage(result);
-    // Legacy tabs ask for status on controllerchange. Only migrate the
-    // stranded top-level reader, leaving normal tabs and other sites alone.
+    // Only the standalone legacy app omits its release. Client.url can still
+    // be the original alias after a current reader has changed its history.
     const client = event.source;
-    if (type === 'RULEBOOK_OFFLINE_STATUS' && client?.frameType === 'top-level' &&
+    if (type === 'RULEBOOK_OFFLINE_STATUS' && !event.data.release && client?.frameType === 'top-level' &&
         client.url.split(/[?#]/)[0] === previousOfflineUrl) {
       const old = new URL(client.url);
       await client.navigate(indexUrl + old.search + old.hash).catch(()=>{});
