@@ -91,31 +91,77 @@ const readerView = (() => {
     folded=!folded;remember('contents-hidden',folded?'1':'0');adapt(false);
     if(!folded)selectTree(current.url);
   }
-  // Reading size changes are local, shared across both languages and all three themes.
-  const sizeBox=node(document,'fieldset','rv-type');
-  sizeBox.append(node(document,'legend','',tr('正文字号','Reading size')));
-  const choices=[[100,'标准','Standard'],[112,'较大','Large'],[125,'特大','Larger']];
-  let scale=Number(stored('reading-scale','100'));
-  if(!choices.some(([n])=>n===scale))scale=100;
+  // Read the previous presets once. Other rulebook sites share this origin.
+  const sizeKey='rulebook-site-scale', minSize=80, maxSize=150;
+  const previous=Number(stored('reading-scale','100'));
+  const saved=Number(stored(sizeKey,[112,125].includes(previous)?previous:100));
+  let scale=Number.isInteger(saved)&&saved>=minSize&&saved<=maxSize?saved:100;
+  const sizeTitle=tr('全站字号','Text size');
+  const sizes=[];
   function setType(doc){
-    if(!doc)return;
-    doc.documentElement.style.setProperty('--rv-text',(scale/100)+'rem');
-    doc.documentElement.dataset.largeText=String(scale>100);
-    for(const b of sizeBox.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.value)===scale));
+    doc?.documentElement?.style.setProperty('--rv-font-size',scale+'%');
   }
-  for(const [value,zh,english] of choices){
-    const el=button(document,'',tr(zh,english));
-    el.textContent=tr(zh,english);el.value=value;
-    el.onclick=()=>{
-      const doc=frame.contentDocument,win=frame.contentWindow;
-      const reference=doc.elementFromPoint(win.innerWidth*.42,Math.min(100,win.innerHeight/3))?.closest('p,h2,h3,li,tr');
-      const top=reference?.getBoundingClientRect().top;
-      scale=value;remember('reading-scale',String(scale));setType(doc);fitTables?.();
-      if(reference&&win.scrollY>0)win.scrollBy(0,reference.getBoundingClientRect().top-top);
-    };
-    sizeBox.append(el);
+  function syncSize(){
+    setType(document);
+    for(const {range,out,minus,plus} of sizes){
+      range.value=scale;
+      range.setAttribute('aria-valuetext',scale+'%');
+      out.value=scale+'%';
+      minus.disabled=scale===minSize;
+      plus.disabled=scale===maxSize;
+    }
   }
-  $('theme-choices').after(sizeBox);
+  function changeSize(value){
+    const next=Math.min(maxSize,Math.max(minSize,value));
+    if(next===scale)return;
+    const doc=frame.contentDocument,win=frame.contentWindow;
+    const reference=win?.scrollY && doc?.elementFromPoint(win.innerWidth*.42,Math.min(100,win.innerHeight/3))?.closest('p,h1,h2,h3,li,tr,.rv-term');
+    const top=reference && reference.getBoundingClientRect().top;
+    scale=next;
+    remember(sizeKey,String(scale));
+    syncSize();setType(doc);fitTables?.();
+    if(reference)win.scrollBy(0,reference.getBoundingClientRect().top-top);
+  }
+  function sizeControls(){
+    const box=node(document,'div','rv-type');
+    box.setAttribute('role','group');box.setAttribute('aria-label',sizeTitle);
+    const caption=node(document,'div','rv-size-caption');
+    const out=node(document,'output');
+    const reset=button(document,'rv-reset',tr('恢复默认字号','Reset text size'));
+    reset.textContent=tr('重置','Reset');
+    reset.onclick=()=>changeSize(100);
+    caption.append(node(document,'strong','',sizeTitle),out,reset);
+    const controls=node(document,'div','rv-size-controls');
+    const minus=button(document,'',tr('减小字号','Decrease text size'));
+    const plus=button(document,'',tr('增大字号','Increase text size'));
+    minus.textContent='−';plus.textContent='+';
+    minus.onclick=()=>changeSize(scale-5);plus.onclick=()=>changeSize(scale+5);
+    const range=node(document,'input');
+    range.type='range';range.min=minSize;range.max=maxSize;range.step=1;
+    range.setAttribute('aria-label',sizeTitle);
+    range.oninput=()=>changeSize(range.valueAsNumber);
+    sizes.push({range,out,minus,plus});
+    controls.append(minus,range,plus);
+    box.append(caption,controls);
+    return box;
+  }
+  const quickSize=node(document,'details','rv-size-menu');
+  const sizeToggle=node(document,'summary','','Aa');
+  sizeToggle.title=sizeTitle;sizeToggle.setAttribute('aria-label',sizeTitle);
+  quickSize.append(sizeToggle,sizeControls());
+  $('settings-toggle').before(quickSize);
+  $('theme-choices').after(sizeControls());
+  syncSize();
+  function dismissSize(event){
+    if(quickSize.open&&!quickSize.contains(event.target))quickSize.open=false;
+  }
+  document.addEventListener('pointerdown',dismissSize,true);
+  document.addEventListener('focusin',dismissSize);
+  quickSize.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&quickSize.open){
+      event.stopPropagation();quickSize.open=false;sizeToggle.focus();
+    }
+  });
   const shortcut=node(document,'kbd','rv-key',/Mac/.test(navigator.platform)?'⌘ K':'Ctrl K');
   shortcut.setAttribute('aria-hidden','true');form.append(shortcut);
   const panel=node(document,'section','rv-results');
@@ -430,6 +476,8 @@ const readerView = (() => {
     setType(doc);
     doc.body.dataset.file=file;
     doc.addEventListener('pointerdown',hide,true);
+    doc.addEventListener('pointerdown',dismissSize,true);
+    doc.addEventListener('focusin',dismissSize);
     if(file==='home.htm')home(doc);
     else if(file.startsWith('book-'))chapter(doc,file);
     else{
@@ -518,13 +566,17 @@ const readerView = (() => {
     return true;
   }
   function ready(doc,file,entry,fit){
-    fitTables=fit;
+    const syncTables=()=>{
+      for(const region of doc.querySelectorAll('.table-scroll')){
+        region.tabIndex=region.scrollWidth>region.clientWidth+1?0:-1;
+      }
+    };
+    fitTables=()=>{fit();syncTables();};
     const hit=locate(doc);
     if(hit)replacePosition(doc,file,hit.id,hit);
     const win=doc.defaultView;
-    for(const region of doc.querySelectorAll('.table-scroll')){
-      if(region.scrollWidth<=region.clientWidth+1)region.tabIndex=-1;
-    }
+    syncTables();
+    win.addEventListener('resize',syncTables);
     if(doc.body.classList.contains('rv-has-rail'))win.dispatchEvent(new win.Event('resize'));
   }
   return {begin,prepare,ready,search,jump,adapt,toggleTree};
