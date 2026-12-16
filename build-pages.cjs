@@ -5,6 +5,7 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {gunzipSync,gzipSync} = require('node:zlib');
 const proofread = require('./proofread-1.cjs');
+const updateChangelog = require('./changelog.cjs');
 
 const source = path.resolve(process.argv[2] || '.');
 const out = path.resolve(process.argv[3] || '_site');
@@ -19,12 +20,12 @@ const readerView = read('reader-view.js');
 const readerStyle = read('reader-view.css');
 const html = fs.readFileSync(path.join(source,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const digest = createHash('sha256');
-for (const input of [html,runtime,loader,worker,readerView,readerStyle,read('proofread-1.cjs'),read(path.basename(__filename))]) digest.update(input);
+for (const input of [html,runtime,loader,worker,readerView,readerStyle,read('proofread-1.cjs'),read('changelog.cjs'),read(path.basename(__filename))]) digest.update(input);
 const release = digest.digest('hex').slice(0,16);
 const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
 if (!sourceBuild) throw new Error('Missing offline reader build');
 const readerVersion = '1.0.6';
-const build = 'bilingual-inline-v1-0-6-proofread-r1';
+const build = 'bilingual-inline-v1-0-6-proofread-r2';
 fs.mkdirSync(out,{recursive:true});
 const write = (name,data) => fs.writeFileSync(path.join(out,name),data);
 const writeData = (key,value) => {
@@ -83,6 +84,7 @@ function addUpstreamCredits(edition,lang) {
   home.body = home.body.replace(footer,(_m,heading,version) =>
     heading + creditSource(lang) + '<p lang="en">' + creditLines.join('<br>') + version);
   book.metadata.version = readerVersion;
+  edition = updateChangelog(edition,book,lang,replaceOnce);
   book.metadata.releaseLabel = lang==='en'?'Digital edition':'电子版';
   book.metadata.pageCount = Object.keys(book.pages).length;
   // The live chart has no raster dependency. Keep its source for "Original image".

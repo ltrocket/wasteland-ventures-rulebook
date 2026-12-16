@@ -1,0 +1,108 @@
+'use strict';
+
+// Newest first. Each release supplies both languages for the reader,
+// full-text index and static edition. Keep the earlier Chinese log intact.
+const updates = [
+  {
+    date: '2026-12-16', version: '1.0.6',
+    zh: ['第一批英文原版对照校订',
+      '<p>对照 7 份英文原版 PDF，完成 <strong>69 项</strong>校对。其中中文正文修订 57 项，英文正文修订 7 项，另加编校注 5 项。目录、全书查找和离线版已同步更新。</p>',
+      '<h3>中文正文 · 57 项</h3>',
+      '<ul>',
+      '<li><strong>特质与检定 · 17 项</strong>　统一<a href="core-029.htm#block16">疲劳值</a>、<a href="core-031.htm#block2">成功度</a>和<a href="core-042.htm#block3">NPC 态度</a>等用语，说明角色等级与专长阶数的区别。</li>',
+      '<li><strong>种族补充 · 12 项</strong>　<a href="races-018.htm#block61">咸血</a>的适用种族改为骏鹰，明确<a href="races-008.htm#block5">与辉光同在</a>列出的是提升后的抗性数值。</li>',
+      '<li><strong>魔法与学习 · 15 项</strong>　写明<a href="core-073.htm#block10">特定机动</a>、<a href="core-074.htm#block9">升华法术</a>和<a href="core-076.htm#block9">附魔配方</a>的自学检定频率。为两个同名法术补上英文名，方便区分<a href="spells-117.htm">复原术（Restoration）</a>和<a href="spells-141.htm">复原术（Remake）</a>。</li>',
+      '<li><strong>专长 · 10 项</strong>　明确<a href="perks-3983c87990-c2d3a869ee.htm">饱经风霜</a>的抗性按专长阶数提高，并说明<a href="perks-c68932a1f9-865ce75239.htm">轻松施法</a>第二阶的减免量和最低消耗。</li>',
+      '<li><strong>变异生物手册 · 3 项</strong>　说明<a href="bestiary-002.htm#block1">收集情报</a>时掷出 100 可能得到错误信息，补全专长辨认对象和搜刮需要检定的两种情况。</li>',
+      '</ul>',
+      '<h3>英文正文 · 7 项</h3>',
+      '<p>英文版「过往」修正了怪癖的会话限制、Deep Pockets 与 Love and Bed-rest 的效果、Dashite 和 Mage 的名称、Crippled 状态例外，以及 Read the Room 的重掷条件。英文依据见《核心规则》PDF 第 32、34–36 页。</p>',
+      '<h3>编校注 · 5 项</h3>',
+      '<p>下列条目保留英文原书的判定和数值，仅标出正文、表格或示例之间的差异。</p>',
+      '<ul>',
+      '<li><a href="core-008.htm#block56">毒素与辐射</a>对应的抗性顺序（《核心规则》PDF 第 27 页）。</li>',
+      '<li><a href="core-045.htm#block8">清醒恰好 32 小时的分档</a>和<a href="core-045.htm#block3">睡眠恢复示例中的 8 小时与 10 小时</a>（《核心规则》PDF 第 90–91 页）。</li>',
+      '<li><a href="core-046.htm#block5">饥饿与口渴</a>造成的共同耐力损失是否需要同时补充食物和水（《核心规则》PDF 第 91 页）。</li>',
+      '<li><a href="perks-ecf73cd211-218c4d4db9.htm">通灵大师</a>的 +10 加值是否也适用于交易检定（Core Perks PDF 第 43 页）。</li>',
+      '</ul>'],
+    en: ['First review against the original English PDFs',
+      '<p>We checked seven original English PDFs and made <strong>69 updates</strong> across the two editions. The search index, contents and offline reader include these changes.</p>',
+      '<h3>English text · 7 corrections</h3>',
+      '<ul>',
+      '<li>Clarified the <a href="core-010.htm#block6">once-per-session limit on quirks</a> and restored the effects of <a href="core-010.htm#block12">Deep Pockets</a> and <a href="core-010.htm#block42">Love and Bed-rest</a>.</li>',
+      '<li>Corrected the names <a href="core-010.htm#section13">Dashite</a> and <a href="core-010.htm#section31">Mage</a> in the P.A.S.T. list.</li>',
+      '<li>Restored the <a href="core-010.htm#block60">Crippled exception</a> and corrected the <a href="core-010.htm#block69">reroll condition</a> for Read the Room.</li>',
+      '</ul>',
+      '<p>See the original Core Rules PDF, pages 32 and 34–36, counting the cover as page 1.</p>',
+      '<h3>Chinese text · 57 corrections and 5 editorial notes</h3>',
+      '<p>The corrections cover traits and checks (17), additional races (12), magic and learning (15), perks (10), and the Mutant Manual (3).</p>',
+      '<p>Five notes flag differences in the original text concerning resistance order, two sleep deprivation examples, hunger and thirst, and the Master Medium bonus. All five retain the original rulings and values.</p>']
+  },
+  {
+    date: '2026-12-15', version: '1.0.6',
+    zh: ['首页与离线导航修复','<p>修复从章节返回首页时出现旧版界面的问题。通过旧版离线链接打开规则书或在后台更新时，保留当前章节和语言选择。</p>'],
+    en: ['Home and offline navigation','<p>Returning from a chapter now keeps the current home layout. Older offline links and background updates preserve the selected chapter and language.</p>']
+  },
+  {
+    date: '2026-12-15', version: '1.0.5',
+    zh: ['字号设置','<p>新增 Aa 字号按钮。调整一次即可应用到全书，下次打开时保留设置。</p>'],
+    en: ['Text size','<p>The Aa control changes text size throughout the rulebook and remembers the setting between visits.</p>']
+  },
+  {
+    date: '2026-12-13', version: '1.0.4',
+    zh: ['阅读与查找','<p>改进中英文目录导航、页内搜索和窄屏阅读布局。</p>'],
+    en: ['Reading and search','<p>Improved navigation, inline search and narrow-screen layouts in both languages.</p>']
+  },
+  {
+    date: '2026-12-06',
+    zh: ['原版署名','<p>在中英文首页和离线版补充原版团队署名、分工及英文项目链接。</p>'],
+    en: ['Original project credits','<p>Added contributor roles and a link to the original project to both home pages and the offline edition.</p>']
+  },
+  {
+    date: '2026-11-30', version: '1.0.3 Hotfix',
+    zh: ['移动端阅读与离线恢复','<p>调整高亮底色、手机阅读控件和宽表格显示，改进顶部搜索、移动端底部导航和离线恢复。</p>'],
+    en: ['Mobile reading and offline recovery','<p>Adjusted highlighting, mobile controls and wide tables. Improved top-bar search, bottom navigation and offline recovery.</p>']
+  },
+  {
+    date: '2026-11-29',
+    zh: ['在线阅读','<p>上线按章节加载的轻量阅读版，并保留完整离线版下载。</p>'],
+    en: ['Online reader','<p>Launched a lightweight reader that loads sections on demand and kept the complete offline edition available for download.</p>']
+  }
+];
+
+module.exports = function updateChangelog(edition, book, lang, replaceOnce) {
+  const url = 'changelog.htm';
+  const page = book.pages[url];
+  const search = book.searchData.find(row => row.url===url);
+  const zh = lang==='zh';
+  const old = zh ? '<h2>2026-10-31' :
+    '<p>You can skip this page if you’re here to play. The detailed update notes are in the Chinese edition.</p>';
+  const html = updates.map(entry => {
+    const [title,...body] = entry[lang];
+    const label = [entry.date, entry.version && 'v'+entry.version, title].filter(Boolean).join(' · ');
+    return '<h2>'+label+'</h2>'+body.join('');
+  }).join('').replaceAll('<a href=', '<a class="rule-ref" href=');
+  if (updates[0].version!==book.metadata.version) throw Error('Update the changelog for this reader version');
+  const ids = new Map(Array.from(edition.matchAll(/<article id="(sf-p-\d+)" [^>]*data-static-page="([^"]+)">/g),
+    ([,id,source]) => [source,id]));
+  const fallback = html.replace(/href="([^"]+)"/g, (_,href) => {
+    const [name, fragment] = href.split('#');
+    const id = ids.get(name);
+    const target = id + (fragment ? '-a-'+Buffer.from(fragment).toString('hex') : '');
+    if (!book.pages[name] || !id || (fragment && !book.pages[name].body.includes('id="'+fragment+'"')) ||
+        !edition.includes('id="'+target+'"')) throw Error('Missing changelog destination '+lang+' '+href);
+    return 'href="#'+target+'"';
+  });
+  page.body = replaceOnce(page.body,old,html+(zh ? old : ''));
+  const text = html.replace(/<\/(h2|h3|p|li)>/g,'\n').replace(/<[^>]+>/g,'');
+  search.text = text+(zh ? search.text : '');
+  if (!zh) {
+    const home = book.pages['home.htm'];
+    home.body = replaceOnce(home.body,'Update notes for the Chinese edition','Recent updates and editorial notes');
+  }
+  // The English static reader uses a separate summary before its contents.
+  const marker = zh ? old : '<section id="sf-en-changelog"><h2>Changelog</h2>'+old;
+  const replacement = zh ? fallback+old : '<section id="sf-en-changelog"><h2>Changelog</h2>'+fallback;
+  const boundary = edition.indexOf('<script id="rulebook-data"');
+  return replaceOnce(edition.slice(0,boundary),marker,replacement)+edition.slice(boundary);
+};
