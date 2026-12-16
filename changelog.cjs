@@ -8,11 +8,13 @@ const updates = [
     zh: ['目录操作与角色译名勘误',
       '<p>单击目录中的标题、图标或箭头即可切换页面。双击同一行展开下级目录，再双击收起，正文保持不动。</p>',
       '<p>手机上，单击有下级的分类时，目录保持打开。点到侧栏最后一级的条目或清单时，目录才会自动收起。</p>',
+      '<p>以 iPhone 15 Pro Max 的竖屏宽度调整手机布局。目录随屏幕宽度伸缩，搜索按钮和章节链接更容易点按。</p>',
       '<p>核对英文原版，修正<a href="races-013.htm">天星女王</a>、<a href="spells-063.htm">星璇</a>、<a href="perks-432bf4062f-467a1e2558.htm">黑晶王与邪茧女王</a>等译名。区分角色名与族群称谓，统一《变异生物手册》六位角色的引语署名。</p>',
       '<p>中文正文中，具有与小马相当智慧的角色使用“他”“她”“他们”“她们”或具体称呼。兼指智慧角色和普通动物时，按上下文写明“目标”“双方”等。规则判定和数值保持不变。</p>'],
     en: ['Contents controls and Chinese character names',
       '<p>Tap anywhere on a row to open the page. Double-tap a section to expand it, then double-tap again to collapse it without leaving the current page.</p>',
       '<p>On mobile, the contents panel stays open when you tap a section with subtopics. It closes automatically when you select a page or list at the last level of the sidebar.</p>',
+      '<p>Adjusted the mobile layout using the iPhone 15 Pro Max as a reference. Contents adapt to the screen width, with larger tap targets for search and chapter links.</p>',
       '<p>The Chinese edition now uses consistent names for Queen Skystar, Star Swirl, King Sombra and Queen Chrysalis, as well as six speakers quoted in the Mutant Manual. Revised pronouns distinguish sentient characters from animals and objects. Rules and values are unchanged.</p>']
   },
   {

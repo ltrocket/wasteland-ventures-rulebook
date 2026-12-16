@@ -25,7 +25,7 @@ const release = digest.digest('hex').slice(0,16);
 const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
 if (!sourceBuild) throw new Error('Missing offline reader build');
 const readerVersion = '1.0.6';
-const build = 'bilingual-inline-v1-0-6-contents-r2';
+const build = 'bilingual-inline-v1-0-6-contents-r3';
 fs.mkdirSync(out,{recursive:true});
 const write = (name,data) => fs.writeFileSync(path.join(out,name),data);
 const writeData = (key,value) => {
