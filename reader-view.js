@@ -64,6 +64,7 @@ const readerView = (() => {
   const collapse=button(document,'rv-collapse',tr('收起全部目录','Collapse all sections'),'fold');
   collapse.append(node(document,'span','',tr('收起全部','Collapse all')));
   treeHeading.querySelector('span').replaceWith(collapse);
+  treeHeading.append(node(document,'small','rv-tree-hint',tr('单击进入页面，双击展开或收起目录','Tap to open. Double-tap to expand or collapse.')));
   collapse.onclick=()=>{
     cancelBranchTap();
     for(const item of $('tree').querySelectorAll('li[aria-expanded="true"]'))toggleItem(item,false);

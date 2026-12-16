@@ -202,5 +202,12 @@ module.exports = function proofread(edition, book, lang) {
     edit('H17',past,'may'+val('attempt to re-roll a failed diplomacy, trade, or')+strong('stat-cha','Charisma')+val('check')+'for',
       'may '+val('attempt to re-roll a Diplomacy, Barter or')+' '+strong('stat-cha','CHA')+' '+val('check')+' for');
   }
+  // Each entry identifies the original English PDF page (cover = 1), the
+  // reviewed wording and its replacement. Never blanket-replace a pronoun.
+  if (lang==='zh') {
+    for (const [url, rows] of Object.entries(require('./zh-readings.json'))) {
+      for (const [pdf,from,to,count] of rows) edit('PDF '+pdf,url,from,to,count);
+    }
+  }
   return edition.replace(article, (_,id,url) => fallback.get(url));
 };

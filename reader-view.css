@@ -80,6 +80,7 @@
   #app-shell #tree > li > .tree-row { background:none; margin:0; border-radius:7px; padding:0 3px; }
   #app-shell #tree .tree-row:hover {background:var(--hover);}
   #app-shell #tree .tree-row.selected { color:var(--rv-accent); box-shadow:inset 3px 0 var(--reader-link); }
+  #sidebar .rv-tree-hint {flex-basis:100%;color:var(--reader-muted);font-size:.8125rem;line-height:1.5;}
   #tree>li>.tree-row>.tree-toggle {order:2;}
   #tree>li>.tree-row>.tree-toggle-spacer {display:none;}
   #tree>li>.tree-row>.tree-link { display:flex; align-items:center; gap:12px; min-height:46px; padding:8px 9px; font-size:1rem; font-weight:550; }
@@ -91,8 +92,7 @@
   #sidebar #tree ul { padding-left:7px; margin-left:20px; border-color:var(--rv-line); }
   #sidebar #tree ul ul {margin-left:13px;}
   #tree ul .tree-link { font-size:.96875rem; padding:7px 5px; min-height:40px; }
-  #tree .tree-toggle { color:var(--reader-muted); border-radius:6px; }
-  #tree .tree-toggle:hover {background:var(--selection);color:var(--rv-accent);}
+  #tree .tree-toggle {color:var(--reader-muted);pointer-events:none;}
   #tree .tree-toggle::before{width:7px;height:7px;}
   #tree .tree-toggle-spacer {width:22px;}
   /* Anchor the shortcut to the header. Keep the slider track stable while dragging. */

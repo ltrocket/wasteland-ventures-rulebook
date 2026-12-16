@@ -5,6 +5,16 @@
 const updates = [
   {
     date: '2026-12-16', version: '1.0.6',
+    zh: ['目录操作与角色译名勘误',
+      '<p>单击目录中的标题、图标或箭头即可打开对应页面。双击同一行展开下级目录，再双击收起，正文保持不动。没有下级的条目单击即可直接打开。</p>',
+      '<p>核对英文原版，修正<a href="races-013.htm">天星女王</a>、<a href="spells-063.htm">星璇</a>、<a href="perks-432bf4062f-467a1e2558.htm">黑晶王与邪茧女王</a>等译名。区分角色名与族群称谓，统一《变异生物手册》六位角色的引语署名。</p>',
+      '<p>中文正文中，具有与小马相当智慧的角色使用“他”“她”“他们”“她们”或具体称呼。兼指智慧角色和普通动物时，按上下文写明“目标”“双方”等。规则判定和数值保持不变。</p>'],
+    en: ['Contents controls and Chinese character names',
+      '<p>Tap anywhere on a row to open the page. Double-tap a section to expand it, then double-tap again to collapse it without leaving the current page.</p>',
+      '<p>The Chinese edition now uses consistent names for Queen Skystar, Star Swirl, King Sombra and Queen Chrysalis, as well as six speakers quoted in the Mutant Manual. Revised pronouns distinguish sentient characters from animals and objects. Rules and values are unchanged.</p>']
+  },
+  {
+    date: '2026-12-16', version: '1.0.6',
     zh: ['第一批英文原版对照校订',
       '<p>对照 7 份英文原版 PDF，完成 <strong>69 项</strong>校对。其中中文正文修订 57 项，英文正文修订 7 项，另加编校注 5 项。目录、全书查找和离线版已同步更新。</p>',
       '<h3>中文正文 · 57 项</h3>',

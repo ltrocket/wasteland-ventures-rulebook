@@ -20,12 +20,12 @@ const readerView = read('reader-view.js');
 const readerStyle = read('reader-view.css');
 const html = fs.readFileSync(path.join(source,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const digest = createHash('sha256');
-for (const input of [html,runtime,loader,worker,readerView,readerStyle,read('proofread-1.cjs'),read('changelog.cjs'),read(path.basename(__filename))]) digest.update(input);
+for (const input of [html,runtime,loader,worker,readerView,readerStyle,read('proofread-1.cjs'),read('zh-readings.json'),read('changelog.cjs'),read(path.basename(__filename))]) digest.update(input);
 const release = digest.digest('hex').slice(0,16);
 const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
 if (!sourceBuild) throw new Error('Missing offline reader build');
 const readerVersion = '1.0.6';
-const build = 'bilingual-inline-v1-0-6-proofread-r2';
+const build = 'bilingual-inline-v1-0-6-contents-r1';
 fs.mkdirSync(out,{recursive:true});
 const write = (name,data) => fs.writeFileSync(path.join(out,name),data);
 const writeData = (key,value) => {
@@ -122,6 +122,21 @@ function installReader(edition, searchScript) {
   edition = replaceOnce(edition, "String(!compact||document.body.classList.contains('sidebar-open'))","String(compact?document.body.classList.contains('sidebar-open'):!document.body.classList.contains('rv-folded'))");
   edition = replaceOnce(edition, "$('sidebar-toggle').addEventListener('click',()=>sidebar(!document.body.classList.contains('sidebar-open')));",
     "$('sidebar-toggle').addEventListener('click',readerView.toggleTree);");
+  // The chevron is a state indicator. Use the existing double-tap recognizer
+  // for the entire row, including the icon and gaps, in both editions.
+  const toggle = edition.match(/const toggle=document\.createElement\('button'\);[^\n]*?toggle\.className='tree-toggle';[^\n]*?row\.appendChild\(toggle\);/);
+  if (!toggle) throw Error('Missing contents toggle');
+  edition = replaceOnce(edition, toggle[0],
+    "const toggle=document.createElement('span');toggle.className='tree-toggle';toggle.setAttribute('aria-hidden','true');row.appendChild(toggle);");
+  edition = replaceOnce(edition, "if (!row || event.target.closest('.tree-toggle')) return;", "if (!row) return;");
+  edition = replaceOnce(edition, "const link = event.target.closest('.tree-link');", "const link = row.querySelector('.tree-link');");
+  edition = replaceOnce(edition, 'if (branch) toggleItem(item,true);', '');
+  // Keep a visible Tab target after a pointer closes the selected subtree.
+  edition = replaceOnce(edition, 'group.hidden=!open;', `if(!open){
+ const active=group.querySelector('.tree-link[tabindex="0"]');
+ if(active){active.tabIndex=-1;li.querySelector(':scope > .tree-row > .tree-link').tabIndex=0;}
+}
+group.hidden=!open;`);
   edition = replaceOnce(edition, "if(!link)return;\n link.setAttribute('aria-current','page');",
     "if(!link){const first=visibleTreeLinks()[0]||treeLinks.values().next().value;if(first)first.tabIndex=0;return;}\n link.setAttribute('aria-current','page');");
   return edition.replaceAll('V1.0.3 Hotfix', 'V'+readerVersion).replaceAll('V1.0.3 · Hotfix','V'+readerVersion);
