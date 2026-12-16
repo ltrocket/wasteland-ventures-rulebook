@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {gunzipSync,gzipSync} = require('node:zlib');
+const proofread = require('./proofread-1.cjs');
 
 const source = path.resolve(process.argv[2] || '.');
 const out = path.resolve(process.argv[3] || '_site');
@@ -18,12 +19,12 @@ const readerView = read('reader-view.js');
 const readerStyle = read('reader-view.css');
 const html = fs.readFileSync(path.join(source,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const digest = createHash('sha256');
-for (const input of [html,runtime,loader,worker,readerView,readerStyle,read(path.basename(__filename))]) digest.update(input);
+for (const input of [html,runtime,loader,worker,readerView,readerStyle,read('proofread-1.cjs'),read(path.basename(__filename))]) digest.update(input);
 const release = digest.digest('hex').slice(0,16);
 const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
 if (!sourceBuild) throw new Error('Missing offline reader build');
 const readerVersion = '1.0.6';
-const build = 'bilingual-inline-v1-0-6-navigation-r2';
+const build = 'bilingual-inline-v1-0-6-proofread-r1';
 fs.mkdirSync(out,{recursive:true});
 const write = (name,data) => fs.writeFileSync(path.join(out,name),data);
 const writeData = (key,value) => {
@@ -75,6 +76,7 @@ function addUpstreamCredits(edition,lang) {
   const match = edition.match(dataTag);
   if (!match) throw new Error('Missing '+lang+' book data');
   const book = JSON.parse(match[2]);
+  edition = proofread(edition,book,lang);
   const home = book.pages['home.htm'];
   const footer = /(<footer class="rulebook-credits">[\s\S]*?<h3>[^<]+<\/h3>)<p lang="en">[\s\S]*?(<br>Version 2\.4\.1[\s\S]*?<\/p>)/;
   if (!footer.test(home.body)) throw new Error('Missing '+lang+' core credits');
