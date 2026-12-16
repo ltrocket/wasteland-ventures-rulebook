@@ -25,7 +25,7 @@ const release = digest.digest('hex').slice(0,16);
 const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
 if (!sourceBuild) throw new Error('Missing offline reader build');
 const readerVersion = '1.0.6';
-const build = 'bilingual-inline-v1-0-6-contents-r1';
+const build = 'bilingual-inline-v1-0-6-contents-r2';
 fs.mkdirSync(out,{recursive:true});
 const write = (name,data) => fs.writeFileSync(path.join(out,name),data);
 const writeData = (key,value) => {
@@ -101,14 +101,17 @@ function addUpstreamCredits(edition,lang) {
 
 // Install once before partitioning. Offline and online readers share the
 // same navigation, typography and search normalization in both languages.
+const startPage = "readerView.begin(entry);selectTree(entry.url);updateButtons();readerView.closeTreeOnLeaf(entry.url);";
 function installReader(edition, searchScript) {
   const terms = searchScript.match(/function findRules\(\) \{([\s\S]+?)var results =/);
   if (!terms) throw new Error('Missing local search normalization');
   const normalize = replaceOnce(terms[1], "document.getElementById('query').value", 'input');
   const helpers = 'function lookupTerms(input){'+normalize+'return q;}\n'+readerView;
   edition = edition.replace('</head>', () => '<style id="reader-view-style">'+readerStyle+'</style></head>');
-  edition = replaceOnce(edition, "$('top-query').value=entry.query||'';selectTree(entry.url);updateButtons();sidebar(false);",
-    "readerView.begin(entry);selectTree(entry.url);updateButtons();sidebar(false);");
+  edition = replaceOnce(edition, "$('top-query').value=entry.query||'';selectTree(entry.url);updateButtons();sidebar(false);",startPage);
+  // A second selection can arrive before the chapter frame has loaded.
+  edition = replaceOnce(edition, "&&!opts.force){sidebar(false);if(url.includes('#'))",
+    "&&!opts.force){readerView.closeTreeOnLeaf(url);if(url.includes('#'))");
   edition = replaceOnce(edition, "$('reader-layout-style').outerHTML;", "$('reader-layout-style').outerHTML+$('reader-view-style').outerHTML;");
   edition = replaceOnce(edition, "makeTree(book.navigation,$('tree'));",
     "makeTree(book.navigation.filter(item=>item.url!=='home.htm'),$('tree'));\n"+helpers);
@@ -122,6 +125,9 @@ function installReader(edition, searchScript) {
   edition = replaceOnce(edition, "String(!compact||document.body.classList.contains('sidebar-open'))","String(compact?document.body.classList.contains('sidebar-open'):!document.body.classList.contains('rv-folded'))");
   edition = replaceOnce(edition, "$('sidebar-toggle').addEventListener('click',()=>sidebar(!document.body.classList.contains('sidebar-open')));",
     "$('sidebar-toggle').addEventListener('click',readerView.toggleTree);");
+  // The current page may be hidden under a branch the reader collapsed.
+  edition = replaceOnce(edition, `if(open&&small()){const link=$('tree').querySelector('[aria-current="page"]')`,
+    `if(open&&small()){const link=$('tree').querySelector('.tree-link[tabindex="0"]')`);
   // The chevron is a state indicator. Use the existing double-tap recognizer
   // for the entire row, including the icon and gaps, in both editions.
   const toggle = edition.match(/const toggle=document\.createElement\('button'\);[^\n]*?toggle\.className='tree-toggle';[^\n]*?row\.appendChild\(toggle\);/);
@@ -185,7 +191,7 @@ const renderStart = [
   ' clearTimeout(scrollTimer);',
   " current=entry;const serial=++loadSerial,[file]=entry.url.split('#');",
   " let data=book.pages[file];",
-  " readerView.begin(entry);selectTree(entry.url);updateButtons();sidebar(false);",
+  " "+startPage,
   " setupOffline();",
   " const treeTitle=treeLinks.get(entry.url)||treeLinks.get(file);",
   " const sectionTitle=data&&typeof data==='object'?data.title:treeTitle?.textContent||(file==='search.htm'?(document.documentElement.lang.startsWith('en')?'Search results':'搜索结果'):(document.documentElement.lang.startsWith('en')?'Rulebook section':'规则章节'));",
@@ -228,7 +234,7 @@ function slim(lang) {
   const start = edition.indexOf('function setupOffline(){'), end = edition.indexOf('function readStore(',start);
   if (start < 0 || end < start) throw new Error('Missing offline setup');
   edition = edition.slice(0,start)+runtime+'\nfunction setupOffline(){setupOnlineOffline();}\n'+edition.slice(end);
-  edition = replaceOnce(edition,"function render(entry){\n clearTimeout(scrollTimer);\n current=entry;const serial=++loadSerial,[file]=entry.url.split('#'),data=book.pages[file];\n readerView.begin(entry);selectTree(entry.url);updateButtons();sidebar(false);",renderStart);
+  edition = replaceOnce(edition,"function render(entry){\n clearTimeout(scrollTimer);\n current=entry;const serial=++loadSerial,[file]=entry.url.split('#'),data=book.pages[file];\n "+startPage,renderStart);
   return edition;
 }
 const zh = slim('zh');

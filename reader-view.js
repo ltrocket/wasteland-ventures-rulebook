@@ -64,7 +64,7 @@ const readerView = (() => {
   const collapse=button(document,'rv-collapse',tr('收起全部目录','Collapse all sections'),'fold');
   collapse.append(node(document,'span','',tr('收起全部','Collapse all')));
   treeHeading.querySelector('span').replaceWith(collapse);
-  treeHeading.append(node(document,'small','rv-tree-hint',tr('单击进入页面，双击展开或收起目录','Tap to open. Double-tap to expand or collapse.')));
+  treeHeading.append(node(document,'small','rv-tree-hint',tr('单击切换页面，双击展开或收起目录','Tap to open. Double-tap to expand or collapse.')));
   collapse.onclick=()=>{
     cancelBranchTap();
     for(const item of $('tree').querySelectorAll('li[aria-expanded="true"]'))toggleItem(item,false);
@@ -91,6 +91,13 @@ const readerView = (() => {
     if(small()){sidebar(!document.body.classList.contains('sidebar-open'));return;}
     folded=!folded;remember('contents-hidden',folded?'1':'0');adapt(false);
     if(!folded)selectTree(current.url);
+  }
+  function closeTreeOnLeaf(url){
+    // Both collapsed and expanded sections have aria-expanded. Leave the
+    // drawer untouched on a section tap to preserve its focus and scroll.
+    const item=treeItems.get(url)||treeItems.get(url.split('#')[0]);
+    if(small() && item?.hasAttribute('aria-expanded'))return;
+    sidebar(false);
   }
   // Read the previous presets once. Other rulebook sites share this origin.
   const sizeKey='rulebook-site-scale', minSize=80, maxSize=150;
@@ -558,7 +565,7 @@ const readerView = (() => {
   function jump(url){
     const doc=frame.contentDocument, [file,anchor]=url.split('#');
     if(!current||!doc?.body||doc.body.dataset.file!==file||current.url.split('#')[0]!==file||file==='search.htm')return false;
-    sidebar(false);
+    closeTreeOnLeaf(url);
     const outline=doc.querySelector('.rv-outline');
     if(outline&&!doc.body.classList.contains('rv-has-rail'))outline.open=false;
     const hit=locate(doc), target=hit||(anchor&&doc.getElementById(anchor));
@@ -580,6 +587,6 @@ const readerView = (() => {
     win.addEventListener('resize',syncTables);
     if(doc.body.classList.contains('rv-has-rail'))win.dispatchEvent(new win.Event('resize'));
   }
-  return {begin,prepare,ready,search,jump,adapt,toggleTree};
+  return {begin,prepare,ready,search,jump,adapt,toggleTree,closeTreeOnLeaf};
 })();
 
