@@ -297,8 +297,8 @@
   .rv-banner {justify-content:space-between;gap:8px 18px;}
   html:root.reader-host .home-page .rv-banner h1 {margin:0;border:0;padding:0;font-size:1.67em;letter-spacing:.02em;color:var(--reader-ink);}
   .rv-actions {gap:10px 18px;font-size:.895rem;}
-  html:root.reader-host .rv-copy {color:var(--reader-muted);padding:2px 0;gap:6px;min-height:42px;}
-  .rv-copy b {font:600 .98rem var(--rv-mono);letter-spacing:.01em;color:var(--reader-ink);}
+  html:root.reader-host .rv-copy {font-size:1rem;font-weight:600;max-width:100%;color:var(--reader-ink);padding:2px 0;gap:6px;min-height:42px;}
+  .rv-copy b {font:700 1.35rem var(--rv-mono);letter-spacing:.01em;color:var(--reader-ink);}
   .rv-copy .rv-icon {width:1rem;height:1rem;margin-left:2px;}
   html:root.reader-host .rv-download { gap:7px; min-height:40px; box-sizing:border-box; padding:6px 13px; background:var(--rv-tint); color:var(--reader-heading); border:1px solid var(--reader-edge); border-radius:7px;font-weight:550; }
   .rv-actions .rv-download .rv-icon {width:1.05rem;height:1.05rem;}
@@ -350,7 +350,7 @@
   html:root.reader-host .home-page .rv-banner h1 {font-size:1.45em;}
   html:root.reader-host .rv-banner {gap:3px;}
   .rv-banner .rv-actions {justify-content:space-between;gap:3px 8px;width:100%;font-size:.875rem;}
-  .rv-banner .rv-copy b {font-size:.94rem;}
+  .rv-banner .rv-copy b {font-size:1.25rem;}
   html:root.reader-host .rv-download {min-height:40px;padding:5px 9px;}
   .rv-quick {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;padding:6px 0;row-gap:8px;}
   html:root.reader-host .rv-quick a {padding:7px 2px;gap:5px;font-size:.94em;}

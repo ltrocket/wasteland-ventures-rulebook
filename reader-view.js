@@ -317,13 +317,14 @@ const readerView = (() => {
     const actions=node(doc,'div','rv-actions'), banner=node(doc,'div','rv-banner');
     title.before(banner);banner.append(title,actions);
     const group=intro.querySelector('strong').textContent;
-    const copy=button(doc,'rv-copy',tr('复制 QQ 群号','Copy QQ group number'));
-    copy.append(node(doc,'span','',tr('QQ 群','QQ')),node(doc,'b','',group),icon(doc,'copy'));
+    const groupLabel=tr('玩家交流群（QQ）：','Player group (QQ):');
+    const copy=button(doc,'rv-copy',tr('复制玩家交流群（QQ）群号','Copy player QQ group number'));
+    copy.append(node(doc,'span','',groupLabel),node(doc,'b','',group),icon(doc,'copy'));
     copy.onclick=async()=>{
       try{
         await navigator.clipboard.writeText(group);
         copy.firstChild.textContent=tr('已复制','Copied');
-        setTimeout(()=>copy.firstChild.textContent=tr('QQ 群','QQ'),1600);
+        setTimeout(()=>copy.firstChild.textContent=groupLabel,1600);
       }catch{
         const r=doc.createRange();r.selectNodeContents(copy.querySelector('b'));
         const s=doc.getSelection();s.removeAllRanges();s.addRange(r);
