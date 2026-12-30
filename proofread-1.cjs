@@ -223,6 +223,14 @@ module.exports = function proofread(edition, book, lang) {
       }
     }
   }
+  // Sun Celebration: Core Rules print p. 118 / PDF p. 119,
+  // Magic Codex print p. 15 / PDF p. 16. Keep the existing page URL.
+  if (lang==='zh') {
+    title('Sun Celebration','spells-015.htm','颂日庆典','向阳礼赞',4);
+    const row=search.get('core-073.htm');
+    row.text=sub(row.text,'颂日庆典','向阳礼赞',1,'Sun Celebration core search');
+    markup('Sun Celebration','spells-015.htm','颂日庆典 · 第一行动：清云区域','向阳礼赞 · 第一行动：清云区域');
+  }
   // The English body rules take precedence over the old quick-reference sheet.
   for (const [url,from,to,searchFrom,searchTo] of require('./quick-reference-107.json')[lang]) {
     markup('Quick reference',url,from,to);

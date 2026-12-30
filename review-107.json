@@ -21,7 +21,7 @@
   "core-078.htm": ["战斗速查表", "core", "102,104,106,130-134", [["倡议", "先攻", 2], ["跛足", "残废", 2], ["精神漂白剂", "心灵漂白剂", 1], ["启动器", "起搏器", 2], ["负荷", "疲劳值", 1], ["镇静剂", "镇定剂", 2], ["失效保护", "应急措施", 1], ["造成一次暴击时", "重创几率", 1], ["抱摔", "擒抱", 11], ["徒手：无惩罚近战，单手：轻度分心手枪：重度分心", "徒手：无惩罚；单蹄近战武器：轻度分心；手枪：重度分心", 1], ["，并造成 4-<strong class=\"rule-value\">6 点</strong>骰子伤害", "，伤害骰掷出 <strong class=\"rule-value\">4–6</strong> 时造成伤害", 1], ["擒抱，脱离", "擒抱，逃脱", 1], ["擒抱，投掷", "擒抱，抛掷", 1], ["擒抱，压制</td><td><strong class=\"stat-ap\">4 AP", "擒抱，反制</td><td><strong class=\"stat-ap\">4 AP", 1, false], ["擒抱，压制 4 AP", "擒抱，反制 4 AP", 1, true], ["href=\"core-057.htm#section27\">匍匐</a></td><td><strong class=\"rule-value\">每 2 米/1 格 </strong><strong class=\"stat-ap\">2 AP", "href=\"core-057.htm#section23\">蹲伏</a></td><td><strong class=\"rule-value\">每 2 米/1 格 </strong><strong class=\"stat-ap\">2 AP", 1, false], ["匍匐 每 2 米/1 格 2 AP", "蹲伏 每 2 米/1 格 2 AP", 1, true], ["复杂地形", "困难地形", 1], ["起搏器, 疲劳值", "起搏器、疲劳值", 1], ["<a class=\"rule-ref\" href=\"core-008.htm#section45\">负重</a>", "<a class=\"rule-ref\" href=\"core-055.htm#section21\">负重过载</a>", 1]]],
   "spells-006.htm": ["渐进弹幕", "magic", "13", [["魔法技艺", "奇术", 2], ["火器", "枪械", 2]]],
   "spells-013.htm": ["奇幻闪光", "magic", "15", [["符术", "奇术", 2]]],
-  "spells-015.htm": ["颂日庆典", "magic", "16", [["奥术检定", "奇术检定", 1]]],
+  "spells-015.htm": ["向阳礼赞", "magic", "16", [["奥术检定", "奇术检定", 1]]],
   "spells-016.htm": ["战术天气操控", "magic", "16", [["魔法学识", "奇术", 1]]],
   "spells-018.htm": ["防御螺旋", "magic", "16", [["神秘学", "奇术", 1]]],
   "spells-019.htm": ["土尘拖行", "magic", "17", [["控法术", "奇术", 1]]],

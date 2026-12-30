@@ -30,6 +30,15 @@ function references(zh) {
 const updates = [
   {
     date:'2026-12-30', version:'1.0.7',
+    zh:['空中机动译名统一（热修复）',
+      '<p>将 Sun Celebration 的旧译「颂日庆典」统一为「<a href="spells-015.htm">向阳礼赞</a>」，同步<a href="core-073.htm">空中机动清单</a>、目录、前后条目链接、范围示意图标题、搜索索引和离线版。仅调整译名，不改变机动效果或判定。</p>',
+      '<p>依据：《核心规则》原书第 118 页（PDF 第 119 页）；《魔法法典》原书第 15 页（PDF 第 16 页），英文标题和正文均为 Sun Celebration。</p>'],
+    en:['Chinese aerial maneuver name consistency (hotfix)',
+      '<p>Unified the Chinese name of <a href="spells-015.htm">Sun Celebration</a> throughout the reader, including the <a href="core-073.htm">aerial maneuver list</a>, contents, links, diagram heading, search index and offline edition. No mechanics changed.</p>',
+      '<p>Sources: Core Rules print p. 118 (PDF p. 119); Magic Codex print p. 15 (PDF p. 16).</p>']
+  },
+  {
+    date:'2026-12-30', version:'1.0.7',
     zh:['战斗速查表按正文同步（热修复）',
       '<p>采用英文核心规则正文作为裁定依据。<a href="core-078.htm">战斗速查表</a>是旧版摘要，冲突时以正文为准。</p>',
       '<p><a href="core-057.htm#section20">冲锋</a>恢复至少直线接近目标 12 米（6 格）的要求，并列出精准 +15、力量伤害骰 3–6 生效、猛击击退及痛击眩晕四选一。移除旧表的 +10、伤害骰 4–6、对手命中 +5。依据原书第 100–101 页（PDF 第 101–102 页），旧表原书第 129 页（PDF 第 130 页）。</p>',
