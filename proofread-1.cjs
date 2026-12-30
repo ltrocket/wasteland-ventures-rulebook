@@ -209,5 +209,19 @@ module.exports = function proofread(edition, book, lang) {
       for (const [pdf,from,to,count] of rows) edit('PDF '+pdf,url,from,to,count);
     }
   }
+  // Markup and search text have different boundaries in tables and styled runs.
+  if (lang==='zh') {
+    for (const [url,[,source,location,changes]] of Object.entries(require('./review-107.json'))) {
+      const label = source+' '+location+' '+url;
+      for (const [from,to,count,searchOnly] of changes) {
+        if (searchOnly===undefined) edit(label,url,from,to,count);
+        else if (!searchOnly) markup(label,url,from,to,count);
+        else {
+          const row=search.get(url);
+          row.text=sub(row.text,from,to,count,label+' search');
+        }
+      }
+    }
+  }
   return edition.replace(article, (_,id,url) => fallback.get(url));
 };

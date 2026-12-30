@@ -2,7 +2,45 @@
 
 // Newest first. Each release supplies both languages for the reader,
 // full-text index and static edition. Keep the earlier Chinese log intact.
+// Each reference links to the affected reader entry. PDF covers count as page 1.
+const review = require('./review-107.json');
+const books = {
+  core: ['核心规则','Fallout Equestria Wasteland Ventures'],
+  magic: ['魔法法典','Magic Codex'],
+  mutant: ['变异生物手册','Mutant Manual'],
+  races: ['漫游者档案','Wanderers’ Files']
+};
+function references(zh) {
+  const groups=new Map();
+  for (const [url,[title,key,pages]] of Object.entries(review)) {
+    const pdf=books[key];
+    const label=pdf ? pdf[zh?0:1] : key;
+    if(!groups.has(label)) groups.set(label,new Map());
+    const rows=groups.get(label);
+    const numbers=offset=>pages.replace(/\d+/g,n=>String(Number(n)-offset)).replaceAll('-', '–').replaceAll(',',zh?'、':', ');
+    const ref=pdf ? (zh?'原书第 '+numbers(1)+' 页 · PDF 第 '+numbers(0)+' 页':'Print '+numbers(1)+' · PDF '+numbers(0)) :
+      (zh?'第 '+numbers(0)+' 行':'Rows '+numbers(0));
+    if(!rows.has(ref)) rows.set(ref,[]);
+    const name=title.replaceAll('&','&amp;').replaceAll('<','&lt;');
+    rows.get(ref).push('<a href="'+url+'">'+name+'</a>');
+  }
+  return Array.from(groups,([label,rows])=>'<details><summary>'+label+(zh?' · 核对依据':' · Sources')+'</summary>'+
+    Array.from(rows,([ref,links])=>'<p>'+links.join(zh?'、':', ')+' · '+ref+'</p>').join('')+'</details>').join('');
+}
 const updates = [
+  {
+    date:'2026-12-30', version:'1.0.7',
+    zh:['中文规则勘误与原文索引',
+      '<p><a href="core-010.htm">角色过往</a>中，牧师和学者的 MEWs 更正为魔法能量武器。幸运的永久变化会小幅影响所有技能，原文没有限定为降低。</p>',
+      '<p><a href="core-058.htm">战斗施法</a>和<a href="core-071.htm">法术特性</a>统一使用奇术和疲劳值。战斗或类似情境下施法须作奇术检定。战斗外能从容施法且法术无需对抗检定时，可略过奇术检定。</p>',
+      '<p>补全十项高阶空中机动的魅力选项。炽焰的伊卡洛斯向日礼使用奇术 −10，战斗中取用气囊物品使用奇术 +10。修正医疗、耐力、射程等字段。</p>',
+      '<p><a href="core-078.htm">战斗速查表</a>区分先攻、蹲伏与匍匐、反制与压制，修正偷袭加成的含义。统一震慑、眩晕和对应药物名称。修正生物技能及英勇爵士等掉落物的数量翻倍条件。</p>',
+      '<p>专长和装备表统一枪械、爆破、大成功和大失败等用语。此次不调整会话、回合、使用次数或原书不同章节之间的数值分歧。</p>',
+      '<p>展开下列书名或工作表可查每项出处。PDF 从封面起计第 1 页。Core Perks 来自 Wasteland Ventures Perk List，其余工作表来自 Wasteland Wares 2.4.0。</p>',references(true)],
+    en:['Chinese translation corrections and source index',
+      '<p>Corrected Chinese skill names, including MEWs for two backgrounds and Thaumaturgy for spellcasting. Restored the Charisma option for ten advanced maneuvers and clarified combat actions, conditions, creature drops, perks and equipment. Session and round rules remain unchanged.</p>',
+      '<p>Expand a source to see corrected Chinese entries. PDF pages include the cover. Core Perks refers to Wasteland Ventures Perk List. Other worksheets refer to Wasteland Wares 2.4.0.</p>',references(false)]
+  },
   {
     date: '2026-12-16', version: '1.0.6',
     zh: ['目录操作与角色译名勘误',
@@ -89,6 +127,14 @@ module.exports = function updateChangelog(edition, book, lang, replaceOnce) {
   const page = book.pages[url];
   const search = book.searchData.find(row => row.url===url);
   const zh = lang==='zh';
+  if (zh) {
+    const from='页码均为 PDF 物理页码，从第 1 页开始。';
+    const to='原书页码以印刷页码为准，PDF 页码从封面起计。旧版记录未标明类型的页码均指 PDF 页码。';
+    page.body=replaceOnce(page.body,from,to);
+    search.text=search.text.replaceAll(from,to);
+    const boundary=edition.indexOf('<script id="rulebook-data"');
+    edition=replaceOnce(edition.slice(0,boundary),from,to)+edition.slice(boundary);
+  }
   const old = zh ? '<h2>2026-10-31' :
     '<p>You can skip this page if you’re here to play. The detailed update notes are in the Chinese edition.</p>';
   const html = updates.map(entry => {
