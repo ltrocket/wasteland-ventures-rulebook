@@ -30,6 +30,15 @@ function references(zh) {
 const updates = [
   {
     date:'2026-12-30', version:'1.0.7',
+    zh:['分心机制说明与检索优化（热修复）',
+      '<p>在战斗数据中新增独立的<a href="core-distraction.htm">分心机制</a>规则说明，列出轻微 −10、中度 −20、严重 −30 的检定目标值扣减方式，同类取最高、不同类修正累加、默认持续时间、主动分心及施法专注规则，并附计算示例。新增关键词检索及相关规则、法术、专长、装备的规则跳转；离线版同步。仅归纳原书规则，不调整机制、数值或回合限定。</p>',
+      '<p>依据：《核心规则》原书第 65–66 页（PDF 第 66–67 页，检定）；第 93–94 页（PDF 第 94–95 页，战斗变量与分心）；第 107 页（PDF 第 108 页，主动分心）；第 114–115 页（PDF 第 115–116 页，专注与施法）；《魔法法典》原书第 15 页（PDF 第 16 页，向阳礼赞示例）。</p>'],
+    en:['Distraction guide and search improvements (hotfix)',
+      '<p>A new <a href="core-distraction.htm">Distraction</a> guide explains the −10/−20/−30 target-number modifiers, stacking, duration, the Distract action and spell concentration. It includes worked examples, search aliases, cross-links and offline support. The underlying rules and timing limits are unchanged.</p>',
+      '<p>Sources: Core Rules print pp. 65–66, 93–94, 107, 114–115 (PDF pp. 66–67, 94–95, 108, 115–116); Magic Codex print p. 15 (PDF p. 16).</p>']
+  },
+  {
+    date:'2026-12-30', version:'1.0.7',
     zh:['空中机动译名统一（热修复）',
       '<p>将 Sun Celebration 的旧译「颂日庆典」统一为「<a href="spells-015.htm">向阳礼赞</a>」，同步<a href="core-073.htm">空中机动清单</a>、目录、前后条目链接、范围示意图标题、搜索索引和离线版。仅调整译名，不改变机动效果或判定。</p>',
       '<p>依据：《核心规则》原书第 118 页（PDF 第 119 页）；《魔法法典》原书第 15 页（PDF 第 16 页），英文标题和正文均为 Sun Celebration。</p>'],

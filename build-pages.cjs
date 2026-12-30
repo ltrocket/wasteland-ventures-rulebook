@@ -6,6 +6,7 @@ const {createHash} = require('node:crypto');
 const {gunzipSync,gzipSync} = require('node:zlib');
 const proofread = require('./proofread-1.cjs');
 const updateChangelog = require('./changelog.cjs');
+const distractionGuide = require('./distraction-guide.cjs');
 
 const source = path.resolve(process.argv[2] || '.');
 const out = path.resolve(process.argv[3] || '_site');
@@ -20,7 +21,7 @@ const readerView = read('reader-view.js');
 const readerStyle = read('reader-view.css');
 const html = fs.readFileSync(path.join(source,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const digest = createHash('sha256');
-for (const input of [html,runtime,loader,worker,readerView,readerStyle,read('proofread-1.cjs'),read('zh-readings.json'),read('review-107.json'),read('quick-reference-107.json'),read('changelog.cjs'),read(path.basename(__filename))]) digest.update(input);
+for (const input of [html,runtime,loader,worker,readerView,readerStyle,read('proofread-1.cjs'),read('zh-readings.json'),read('review-107.json'),read('quick-reference-107.json'),read('changelog.cjs'),read('distraction-guide.cjs'),read(path.basename(__filename))]) digest.update(input);
 const release = digest.digest('hex').slice(0,16);
 const sourceBuild = html.match(/name="rulebook-offline-build" content="([\w.-]+)"/)?.[1];
 if (!sourceBuild) throw new Error('Missing offline reader build');
@@ -78,6 +79,7 @@ function addUpstreamCredits(edition,lang) {
   if (!match) throw new Error('Missing '+lang+' book data');
   const book = JSON.parse(match[2]);
   edition = proofread(edition,book,lang);
+  edition = distractionGuide(edition,book,lang,replaceOnce);
   const home = book.pages['home.htm'];
   const footer = /(<footer class="rulebook-credits">[\s\S]*?<h3>[^<]+<\/h3>)<p lang="en">[\s\S]*?(<br>Version 2\.4\.1[\s\S]*?<\/p>)/;
   if (!footer.test(home.body)) throw new Error('Missing '+lang+' core credits');
