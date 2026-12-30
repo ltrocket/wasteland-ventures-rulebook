@@ -223,5 +223,11 @@ module.exports = function proofread(edition, book, lang) {
       }
     }
   }
+  // The English body rules take precedence over the old quick-reference sheet.
+  for (const [url,from,to,searchFrom,searchTo] of require('./quick-reference-107.json')[lang]) {
+    markup('Quick reference',url,from,to);
+    const row=search.get(url);
+    row.text=sub(row.text,searchFrom,searchTo,1,'Quick reference '+url+' search');
+  }
   return edition.replace(article, (_,id,url) => fallback.get(url));
 };

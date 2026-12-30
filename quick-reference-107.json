@@ -1,0 +1,314 @@
+{
+  "zh": [
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-038.htm\">飞行</a></td><td><strong class=\"rule-value\">每 2 米/1 格消耗</strong><strong class=\"stat-ap\">1 AP</strong></td><td>翅膀受损无法飞行</td></tr>",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-038.htm\">飞行</a></td><td><strong class=\"rule-value\">每 2 米/1 格消耗</strong><strong class=\"stat-ap\">1 AP</strong></td><td>一侧翅膀残废时不能飞行但仍可滑翔；两侧均残废时不能飞行或滑翔。</td></tr>",
+      " 飞行 每 2 米/1 格消耗1 AP 翅膀受损无法飞行",
+      " 飞行 每 2 米/1 格消耗1 AP 一侧翅膀残废时不能飞行但仍可滑翔；两侧均残废时不能飞行或滑翔。"
+    ],
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section17\">冲刺</a></td><td><strong class=\"stat-fatigue\">1 疲劳</strong></td><td>移动获得额外等同于 <strong class=\"stat-end\">耐力</strong>/2 的 <strong class=\"stat-ap\">AP</strong></td></tr>",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section17\">冲刺</a></td><td><strong class=\"stat-fatigue\">1 疲劳</strong></td><td>不消耗 AP 移动<strong class=\"rule-value\">耐力值米（耐力/2 格）</strong>；该段距离不减免近战或徒手攻击的 AP。</td></tr>",
+      " 冲刺 1 疲劳 移动获得额外等同于 耐力/2 的 AP",
+      " 冲刺 1 疲劳 不消耗 AP 移动耐力值米（耐力/2 格）；该段距离不减免近战或徒手攻击的 AP。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section20\">冲锋</a></td><td>-</td><td>立即获得<a class=\"rule-ref\" href=\"core-058.htm#section2\">近战/徒手攻击</a> <strong class=\"rule-value\">+10</strong>，伤害骰掷出 <strong class=\"rule-value\">4–6</strong> 时造成伤害。对手的命中值获得 <strong class=\"rule-value\">+5</strong>。</td></tr>",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section20\">冲锋</a></td><td>无额外 AP</td><td>相对直线接近目标至少 <strong class=\"rule-value\">12 米（6 格）</strong>，下一次攻击四选一：精准（近战/徒手 <strong class=\"rule-value\">+15</strong>）；力量（近战/徒手伤害骰 <strong class=\"rule-value\">3–6</strong> 生效）；猛击（击退 <strong class=\"rule-value\">2 米（1 格）</strong>，目标可用力量检定抵抗）；痛击（眩晕 <strong class=\"rule-value\">1 回合</strong>，目标可用耐力检定抵抗）。困难地形和匍匐时均不可冲锋。</td></tr>",
+      " 冲锋 - 立即获得近战/徒手攻击 +10，伤害骰掷出 4–6 时造成伤害。对手的命中值获得 +5。",
+      " 冲锋 无额外 AP 相对直线接近目标至少 12 米（6 格），下一次攻击四选一：精准（近战/徒手 +15）；力量（近战/徒手伤害骰 3–6 生效）；猛击（击退 2 米（1 格），目标可用力量检定抵抗）；痛击（眩晕 1 回合，目标可用耐力检定抵抗）。困难地形和匍匐时均不可冲锋。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td>起身</td><td><strong class=\"stat-ap\">4 AP</strong></td><td>当致残时，需要协助</td></tr>",
+      "<tr class=\"alt\"><td></td><td>起身</td><td><strong class=\"stat-ap\">4 AP</strong></td><td>仅当所有肢体均残废时才需要协助。</td></tr>",
+      " 起身 4 AP 当致残时，需要协助",
+      " 起身 4 AP 仅当所有肢体均残废时才需要协助。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td>跳跃（助跑）</td><td><strong class=\"stat-ap\">2 AP</strong></td><td><strong class=\"rule-condition\">需要 </strong><strong class=\"rule-value\">4 米</strong><strong class=\"rule-condition\">/</strong><strong class=\"rule-value\">2 格</strong><strong class=\"rule-condition\">的移动距离</strong>，可跳跃<strong class=\"stat-str\">力量</strong>值（<strong class=\"stat-str\">力量</strong>）的距离（<strong class=\"stat-str\">力量</strong>/<strong class=\"rule-value\">2 格</strong>）</td></tr>",
+      "<tr class=\"alt\"><td></td><td>跳跃（助跑）</td><td>按正文跳远规则</td><td>至少助跑 4 米（2 格），跳跃距离至多为力量值米（力量/2 格）。正文公式为 1 AP 加按地面移动计算的跳跃 AP，正文示例未计额外 1 AP，交由 GM 裁定。见 <a class=\"rule-ref\" href=\"core-057.htm#section31\">跳跃正文</a>。</td></tr>",
+      " 跳跃（助跑） 2 AP 需要 4 米/2 格的移动距离，可跳跃力量值（力量）的距离（力量/2 格）",
+      " 跳跃（助跑） 按正文跳远规则 至少助跑 4 米（2 格），跳跃距离至多为力量值米（力量/2 格）。正文公式为 1 AP 加按地面移动计算的跳跃 AP，正文示例未计额外 1 AP，交由 GM 裁定。见 跳跃正文。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section37\">撤退</a></td><td><strong class=\"stat-ap\">4 AP</strong></td><td>不引发<a class=\"rule-ref\" href=\"core-058.htm#section37\">借机攻击</a>，可冲刺</td></tr>",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section37\">撤退</a></td><td><strong class=\"stat-ap\">4 AP</strong></td><td>移动 2 米（1 格）脱离近战，不引发借机攻击。</td></tr>",
+      " 撤退 4 AP 不引发借机攻击，可冲刺",
+      " 撤退 4 AP 移动 2 米（1 格）脱离近战，不引发借机攻击。"
+    ],
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-058.htm#section25\">施放法术</a></td><td><strong class=\"rule-value\">法术专属 </strong><strong class=\"stat-ap\">AP</strong><strong class=\"rule-value\"> &amp; </strong><strong class=\"stat-fatigue\">疲劳值</strong><strong class=\"rule-value\">消耗</strong></td><td></td></tr>",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-058.htm#section25\">施放法术</a></td><td><strong class=\"rule-value\">法术专属 </strong><strong class=\"stat-ap\">AP</strong><strong class=\"rule-value\"> &amp; </strong><strong class=\"stat-fatigue\">疲劳值</strong><strong class=\"rule-value\">消耗</strong></td><td>战斗中必须进行奇术检定。失败消耗 AP，不消耗疲劳值。</td></tr>",
+      " 施放法术 法术专属 AP & 疲劳值消耗 ",
+      " 施放法术 法术专属 AP & 疲劳值消耗 战斗中必须进行奇术检定。失败消耗 AP，不消耗疲劳值。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td><a class=\"rule-ref\" href=\"core-059.htm\">战斗技巧</a></td><td>武器架设</td><td><strong class=\"stat-ap\">1 AP</strong></td><td><strong class=\"stat-str\">力量</strong>惩罚减少 <strong class=\"stat-str\">2 点</strong>；降低连射惩罚</td></tr>",
+      "<tr class=\"alt\"><td><a class=\"rule-ref\" href=\"core-059.htm\">战斗技巧</a></td><td>武器架设</td><td><strong class=\"stat-ap\">1 AP</strong></td><td>力量需求降低 2 点；连射命中减值由 -10 降至 -5。</td></tr>",
+      "战斗技巧 武器架设 1 AP 力量惩罚减少 2 点；降低连射惩罚",
+      "战斗技巧 武器架设 1 AP 力量需求降低 2 点；连射命中减值由 -10 降至 -5。"
+    ],
+    [
+      "core-078.htm",
+      "<tr><td><a class=\"rule-ref\" href=\"core-061.htm\">其他行动</a></td><td>准备物品</td><td><strong class=\"rule-value\">从物品栏 </strong><strong class=\"stat-ap\">8 AP</strong><strong class=\"rule-value\">；从快取栏 </strong><strong class=\"stat-ap\">3 AP</strong></td><td><strong class=\"rule-condition\">若物品隐藏则额外</strong><strong class=\"rule-value\">花费 </strong><strong class=\"stat-ap\">2 AP</strong></td></tr>",
+      "<tr><td><a class=\"rule-ref\" href=\"core-061.htm\">其他行动</a></td><td>使用物品</td><td>物品栏 <strong class=\"stat-ap\">8 AP</strong>；快捷槽 <strong class=\"stat-ap\">3 AP</strong></td><td>包含取出及使用；隐藏物品额外消耗 2 AP。</td></tr>",
+      "其他行动 准备物品 从物品栏 8 AP；从快取栏 3 AP 若物品隐藏则额外花费 2 AP",
+      "其他行动 使用物品 物品栏 8 AP；快捷槽 3 AP 包含取出及使用；隐藏物品额外消耗 2 AP。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td>准备/更换武器</td><td><strong class=\"rule-value\">从物品栏 </strong><strong class=\"stat-ap\">8 AP</strong><strong class=\"rule-value\">；从武器架 </strong><strong class=\"stat-ap\">3 AP</strong></td><td><strong class=\"rule-condition\">若物品隐藏则额外</strong><strong class=\"rule-value\">花费 </strong><strong class=\"stat-ap\">2 AP</strong></td></tr>",
+      "<tr class=\"alt\"><td></td><td>装备/更换武器</td><td>物品栏 <strong class=\"stat-ap\">8 AP</strong>；武器槽 <strong class=\"stat-ap\">3 AP</strong></td><td>隐藏武器额外消耗 2 AP；卸下武器且不替换为 3 AP。</td></tr>",
+      " 准备/更换武器 从物品栏 8 AP；从武器架 3 AP 若物品隐藏则额外花费 2 AP",
+      " 装备/更换武器 物品栏 8 AP；武器槽 3 AP 隐藏武器额外消耗 2 AP；卸下武器且不替换为 3 AP。"
+    ],
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-061.htm#section0\">使用物品</a>/功能</td><td><strong class=\"stat-ap\">2 AP</strong></td><td><strong class=\"stat-role\">GM</strong> 可根据持续时间更改 <strong class=\"stat-ap\">AP</strong> 消耗</td></tr>",
+      "<tr><td></td><td>使用物品功能</td><td><strong class=\"stat-ap\">2 AP</strong></td><td>用于穿戴物品或环境中的功能。</td></tr>",
+      " 使用物品/功能 2 AP GM 可根据持续时间更改 AP 消耗",
+      " 使用物品功能 2 AP 用于穿戴物品或环境中的功能。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td>丢弃物品</td><td>-</td><td><strong class=\"rule-condition\">若小心丢弃</strong>，<strong class=\"rule-value\">花费 </strong><strong class=\"stat-ap\">3 AP</strong></td></tr>",
+      "<tr class=\"alt\"><td></td><td>丢弃武器</td><td><strong class=\"stat-ap\">0 AP</strong></td><td>松手丢弃武器无需消耗 AP。卸下武器而不替换需 3 AP。</td></tr>",
+      " 丢弃物品 - 若小心丢弃，花费 3 AP",
+      " 丢弃武器 0 AP 松手丢弃武器无需消耗 AP。卸下武器而不替换需 3 AP。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-061.htm#section23\">交谈</a></td><td>-</td><td><strong class=\"rule-condition\">若影响他人</strong>，检定使用技能</td></tr>",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-061.htm#section23\">交谈</a></td><td>-</td><td>简短命令或句子免费；长篇讲话按使用技能行动消耗 AP。</td></tr>",
+      " 交谈 - 若影响他人，检定使用技能",
+      " 交谈 - 简短命令或句子免费；长篇讲话按使用技能行动消耗 AP。"
+    ],
+    [
+      "core-078.htm",
+      "<tr><td><a class=\"rule-ref\" href=\"core-052.htm#section35\"><strong class=\"stat-str\">力量</strong>要求</a></td><td><strong class=\"stat-ap\">AP</strong><strong class=\"rule-value\"> 消耗 +1</strong>，每低于<strong class=\"rule-condition\">要求 </strong><strong class=\"stat-str\">1 点力量</strong><strong class=\"rule-value\">-5</strong></td></tr>",
+      "<tr><td><a class=\"rule-ref\" href=\"core-052.htm#section35\"><strong class=\"stat-str\">力量</strong>要求</a></td><td>每低于武器力量需求 1 点，攻击消耗 +1 AP、命中 -5。</td></tr>",
+      "力量要求 AP 消耗 +1，每低于要求 1 点力量-5",
+      "力量要求 每低于武器力量需求 1 点，攻击消耗 +1 AP、命中 -5。"
+    ],
+    [
+      "core-078.htm",
+      "<tr><td>武器架稳</td><td><a class=\"rule-ref\" href=\"core-052.htm#section35\"><strong class=\"stat-str\">力量</strong>要求</a> <strong class=\"rule-value\">-2</strong>；中程 0；远程 <strong class=\"rule-value\">-10</strong></td></tr>",
+      "<tr><td>武器架稳</td><td>力量需求 -2；连射命中减值由 -10 降至 -5。</td></tr>",
+      "武器架稳 力量要求 -2；中程 0；远程 -10",
+      "武器架稳 力量需求 -2；连射命中减值由 -10 降至 -5。"
+    ],
+    [
+      "core-078.htm",
+      "<tr><td>俯卧</td><td>对<a class=\"rule-ref\" href=\"core-058.htm#section6\">远程攻击</a>获得部分掩护；无法闪避；近战/徒手 <strong class=\"rule-value\">-30</strong></td></tr>",
+      "<tr><td>俯卧</td><td>对距离至少 10 米（5 格）的远程攻击获得部分掩护；近战/徒手攻击俯卧目标 +10；俯卧者发起近战/徒手攻击 -30，不能闪避，射击视为架枪。</td></tr>",
+      "俯卧 对远程攻击获得部分掩护；无法闪避；近战/徒手 -30",
+      "俯卧 对距离至少 10 米（5 格）的远程攻击获得部分掩护；近战/徒手攻击俯卧目标 +10；俯卧者发起近战/徒手攻击 -30，不能闪避，射击视为架枪。"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td><a class=\"rule-ref\" href=\"core-052.htm#section49\">围攻</a></td><td><strong class=\"rule-condition\">若与盟友相邻并攻击同一目标</strong>，近战/徒手 <strong class=\"rule-value\">+10</strong></td></tr>",
+      "<tr class=\"alt\"><td><a class=\"rule-ref\" href=\"core-052.htm#section49\">围攻</a></td><td>至少一名盟友与同一目标相邻且处于近战时，己方及符合条件的盟友近战/徒手检定 +10。</td></tr>",
+      "围攻 若与盟友相邻并攻击同一目标，近战/徒手 +10",
+      "围攻 至少一名盟友与同一目标相邻且处于近战时，己方及符合条件的盟友近战/徒手检定 +10。"
+    ],
+    [
+      "core-078.htm",
+      "<tr><td>被擒抱</td><td>无法<a class=\"rule-ref\" href=\"core-061.htm#section0\">使用物品</a>栏；<strong class=\"rule-risk\">只能执行移动擒抱动作</strong></td></tr>",
+      "<tr><td>被擒抱</td><td>不得使用物品栏内的物品或武器；移动须使用移动擒抱动作。</td></tr>",
+      "被擒抱 无法使用物品栏；只能执行移动擒抱动作",
+      "被擒抱 不得使用物品栏内的物品或武器；移动须使用移动擒抱动作。"
+    ],
+    [
+      "core-078.htm",
+      "<a id=\"block0\"></a><table>",
+      "<p>本表已依据英文正文更新，若与正文存在分歧，以正文为准。冲锋的依据为核心规则原书第100–101页（PDF第101–102页）。</p><a id=\"block0\"></a><table>",
+      "类别 名称 消耗 备注",
+      "本表已依据英文正文更新，若与正文存在分歧，以正文为准。冲锋的依据为核心规则原书第100–101页（PDF第101–102页）。\n类别 名称 消耗 备注"
+    ]
+  ],
+  "en": [
+    [
+      "core-078.htm",
+      "<tr><td></td><td>Initiative</td><td>-</td><td>1d10+<strong class=\"stat-per\">Perception</strong>; compare when initiative values are equal <strong class=\"stat-agi\">Agile</strong>，<strong class=\"stat-agi\">Agility</strong> compare when equal <strong class=\"stat-lck\">lucky</strong>. The tallest moves first</td></tr>",
+      "<tr><td></td><td>Initiative</td><td>-</td><td>Roll 1d10 + PER. Break ties with AGI, then LCK. Highest acts first.</td></tr>",
+      "Initiative\n-\n1d10+Perception; compare when initiative values are equal Agile，Agility compare when equal lucky. The tallest moves first",
+      "Initiative\n-\nRoll 1d10 + PER. Break ties with AGI, then LCK. Highest acts first."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-038.htm\">flight</a></td><td><strong class=\"rule-value\">Every 2 Meters/1 block consumed</strong><strong class=\"stat-ap\">1 AP</strong></td><td>Wings are damaged and cannot fly</td></tr>",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-038.htm\">flight</a></td><td><strong class=\"rule-value\">Every 2 Meters/1 block consumed</strong><strong class=\"stat-ap\">1 AP</strong></td><td>One crippled wing prevents flight but allows gliding; two crippled wings prevent both.</td></tr>",
+      "flight\nEvery 2 Meters/1 block consumed1 AP\nWings are damaged and cannot fly",
+      "flight\nEvery 2 Meters/1 block consumed1 AP\nOne crippled wing prevents flight but allows gliding; two crippled wings prevent both."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section17\">sprint</a></td><td><strong class=\"stat-fatigue\">1 Strain</strong></td><td>moves to gain extra equal to <strong class=\"stat-end\">Stamina</strong>/2's <strong class=\"stat-ap\">AP</strong></td></tr>",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section17\">sprint</a></td><td><strong class=\"stat-fatigue\">1 Strain</strong></td><td>Move END meters (END/2 hexes) without spending AP. This distance does not reduce melee or unarmed attack AP costs.</td></tr>",
+      "sprint\n1 Strain\nmoves to gain extra equal to Stamina/2's AP",
+      "sprint\n1 Strain\nMove END meters (END/2 hexes) without spending AP. This distance does not reduce melee or unarmed attack AP costs."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section20\">Charge</a></td><td>-</td><td>Get it now<a class=\"rule-ref\" href=\"core-058.htm#section2\">Melee/unarmed attack</a> <strong class=\"rule-value\">+10</strong>, and deals 4-<strong class=\"rule-value\">6 dice</strong>damage. Opponent gains <strong class=\"rule-value\">+5</strong>。</td></tr>",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section20\">Charge</a></td><td>No extra AP</td><td>Move at least <strong class=\"rule-value\">12 m (6 hexes)</strong> in a relatively straight line toward the target. Choose one bonus for the next attack: Precision (melee/unarmed <strong class=\"rule-value\">+15</strong>); Force (melee/unarmed damage dice score on <strong class=\"rule-value\">3–6</strong>); Bash (knock back <strong class=\"rule-value\">2 m (1 hex)</strong>, resisted by STR); Pummel (Dazed for <strong class=\"rule-value\">1 round</strong>, resisted by END). No charging through difficult terrain or while crawling.</td></tr>",
+      "Charge\n-\nGet it nowMelee/unarmed attack +10, and deals 4-6 dicedamage. Opponent gains +5。",
+      "Charge\nNo extra AP\nMove at least 12 m (6 hexes) in a relatively straight line toward the target. Choose one bonus for the next attack: Precision (melee/unarmed +15); Force (melee/unarmed damage dice score on 3–6); Bash (knock back 2 m (1 hex), resisted by STR); Pummel (Dazed for 1 round, resisted by END). No charging through difficult terrain or while crawling."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section27\">crawling</a></td><td><strong class=\"rule-value\">Every 2 meters/1 block </strong><strong class=\"stat-ap\">2 AP</strong></td><td>Not available while flying</td></tr>",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section23\">Crouch</a></td><td><strong class=\"rule-value\">Every 2 meters/1 block </strong><strong class=\"stat-ap\">2 AP</strong></td><td>Not available while flying</td></tr>",
+      "crawling\nEvery 2 meters/1 block 2 AP\nNot available while flying",
+      "Crouch\nEvery 2 meters/1 block 2 AP\nNot available while flying"
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td>Get up</td><td><strong class=\"stat-ap\">4 AP</strong></td><td>When disabled, need assistance</td></tr>",
+      "<tr class=\"alt\"><td></td><td>Get up</td><td><strong class=\"stat-ap\">4 AP</strong></td><td>Assistance is required only if all limbs are crippled.</td></tr>",
+      "Get up\n4 AP\nWhen disabled, need assistance",
+      "Get up\n4 AP\nAssistance is required only if all limbs are crippled."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td>Jump (run-up)</td><td><strong class=\"stat-ap\">2 AP</strong></td><td><strong class=\"rule-condition\">Required </strong><strong class=\"rule-value\">4 meters</strong><strong class=\"rule-condition\">/</strong><strong class=\"rule-value\">2 squares</strong><strong class=\"rule-condition\">of movement distance</strong>, jump<strong class=\"stat-str\">strength</strong>value (<strong class=\"stat-str\">strength</strong>) distance (<strong class=\"stat-str\">strength</strong>/<strong class=\"rule-value\">2 grid</strong>）</td></tr>",
+      "<tr class=\"alt\"><td></td><td>Jump (run-up)</td><td>See running-start rule</td><td>Run at least 4 m (2 hexes); jump up to STR meters (STR/2 hexes). The body formula adds 1 AP to ground-movement AP for the leap, but its example omits that 1 AP. GM adjudication is required. See <a class=\"rule-ref\" href=\"core-057.htm#section31\">Jumping</a>.</td></tr>",
+      "Jump (run-up)\n2 AP\nRequired 4 meters/2 squaresof movement distance, jumpstrengthvalue (strength) distance (strength/2 grid）",
+      "Jump (run-up)\nSee running-start rule\nRun at least 4 m (2 hexes); jump up to STR meters (STR/2 hexes). The body formula adds 1 AP to ground-movement AP for the leap, but its example omits that 1 AP. GM adjudication is required. See Jumping."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section37\">retreat</a></td><td><strong class=\"stat-ap\">4 AP</strong></td><td>Does not trigger<a class=\"rule-ref\" href=\"core-058.htm#section37\">Attack of opportunity</a>, can sprint</td></tr>",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-057.htm#section37\">retreat</a></td><td><strong class=\"stat-ap\">4 AP</strong></td><td>Move 2 m (1 hex) to leave melee range without provoking attacks of opportunity.</td></tr>",
+      "retreat\n4 AP\nDoes not triggerAttack of opportunity, can sprint",
+      "retreat\n4 AP\nMove 2 m (1 hex) to leave melee range without provoking attacks of opportunity."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-058.htm#section25\">cast spell</a></td><td><strong class=\"rule-value\">Spell exclusive </strong><strong class=\"stat-ap\">AP</strong><strong class=\"rule-value\"> &amp; </strong><strong class=\"stat-fatigue\">Strain</strong><strong class=\"rule-value\">Consumption</strong></td><td></td></tr>",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-058.htm#section25\">cast spell</a></td><td><strong class=\"rule-value\">Spell exclusive </strong><strong class=\"stat-ap\">AP</strong><strong class=\"rule-value\"> &amp; </strong><strong class=\"stat-fatigue\">Strain</strong><strong class=\"rule-value\">Consumption</strong></td><td>A Thaumaturgy check is required in combat. Failed casts spend AP but no Strain.</td></tr>",
+      "cast spell\nSpell exclusive AP & StrainConsumption",
+      "cast spell\nSpell exclusive AP & StrainConsumption\nA Thaumaturgy check is required in combat. Failed casts spend AP but no Strain."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-058.htm#section29\">sneak attack</a></td><td><strong class=\"stat-ap\">+2 AP</strong></td><td>When dealing a critical hit <strong class=\"rule-value\">+15</strong></td></tr>",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-058.htm#section29\">sneak attack</a></td><td><strong class=\"stat-ap\">+2 AP</strong></td><td>Critical damage threshold +15; no increase to hit chance.</td></tr>",
+      "sneak attack\n+2 AP\nWhen dealing a critical hit +15",
+      "sneak attack\n+2 AP\nCritical damage threshold +15; no increase to hit chance."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td><a class=\"rule-ref\" href=\"core-059.htm\">Combat Skills</a></td><td>Weapon Erection</td><td><strong class=\"stat-ap\">1 AP</strong></td><td><strong class=\"stat-str\">Strength</strong>Penalty Reduction <strong class=\"stat-str\">2 Point</strong>; Reduce burst penalty</td></tr>",
+      "<tr class=\"alt\"><td><a class=\"rule-ref\" href=\"core-059.htm\">Combat Skills</a></td><td>Brace Weapon</td><td><strong class=\"stat-ap\">1 AP</strong></td><td>STR requirement -2; burst accuracy penalty reduced from -10 to -5.</td></tr>",
+      "Combat Skills\nWeapon Erection\n1 AP\nStrengthPenalty Reduction 2 Point; Reduce burst penalty",
+      "Combat Skills\nBrace Weapon\n1 AP\nSTR requirement -2; burst accuracy penalty reduced from -10 to -5."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td><a class=\"rule-ref\" href=\"core-061.htm\">Other actions</a></td><td>Prepare items</td><td><strong class=\"rule-value\">From inventory </strong><strong class=\"stat-ap\">8 AP</strong><strong class=\"rule-value\">; From cache </strong><strong class=\"stat-ap\">3 AP</strong></td><td><strong class=\"rule-condition\">If the item is hidden, additional</strong><strong class=\"rule-value\">costs </strong><strong class=\"stat-ap\">2 AP</strong></td></tr>",
+      "<tr><td><a class=\"rule-ref\" href=\"core-061.htm\">Other actions</a></td><td>Use Item</td><td>Inventory <strong class=\"stat-ap\">8 AP</strong>; Quick Slot <strong class=\"stat-ap\">3 AP</strong></td><td>Includes retrieving and using the item; concealed item +2 AP.</td></tr>",
+      "Other actions\nPrepare items\nFrom inventory 8 AP; From cache 3 AP\nIf the item is hidden, additionalcosts 2 AP",
+      "Other actions\nUse Item\nInventory 8 AP; Quick Slot 3 AP\nIncludes retrieving and using the item; concealed item +2 AP."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td>Preparing/changing weapons</td><td><strong class=\"rule-value\">From inventory </strong><strong class=\"stat-ap\">8 AP</strong><strong class=\"rule-value\">; from weapon rack </strong><strong class=\"stat-ap\">3 AP</strong></td><td><strong class=\"rule-condition\">Extra if item is hidden</strong><strong class=\"rule-value\">Cost </strong><strong class=\"stat-ap\">2 AP</strong></td></tr>",
+      "<tr class=\"alt\"><td></td><td>Equip / Change Weapon</td><td>Inventory <strong class=\"stat-ap\">8 AP</strong>; Weapon Slot <strong class=\"stat-ap\">3 AP</strong></td><td>Concealed weapon +2 AP; unequipping without replacement costs 3 AP.</td></tr>",
+      "Preparing/changing weapons\nFrom inventory 8 AP; from weapon rack 3 AP\nExtra if item is hiddenCost 2 AP",
+      "Equip / Change Weapon\nInventory 8 AP; Weapon Slot 3 AP\nConcealed weapon +2 AP; unequipping without replacement costs 3 AP."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td></td><td><a class=\"rule-ref\" href=\"core-061.htm#section0\">Items used</a>/function</td><td><strong class=\"stat-ap\">2 AP</strong></td><td><strong class=\"stat-role\">GM</strong> can be changed based on duration <strong class=\"stat-ap\">AP</strong> consumption</td></tr>",
+      "<tr><td></td><td>Use Item Function</td><td><strong class=\"stat-ap\">2 AP</strong></td><td>Use a function of apparel or an object in the environment.</td></tr>",
+      "Items used/function\n2 AP\nGM can be changed based on duration AP consumption",
+      "Use Item Function\n2 AP\nUse a function of apparel or an object in the environment."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td>Discard items</td><td>-</td><td><strong class=\"rule-condition\">If discarded carefully</strong>，<strong class=\"rule-value\">costs </strong><strong class=\"stat-ap\">3 AP</strong></td></tr>",
+      "<tr class=\"alt\"><td></td><td>Drop Weapon</td><td><strong class=\"stat-ap\">0 AP</strong></td><td>Dropping a held weapon costs no AP; unequipping without replacement costs 3 AP.</td></tr>",
+      "Discard items\n-\nIf discarded carefully，costs 3 AP",
+      "Drop Weapon\n0 AP\nDropping a held weapon costs no AP; unequipping without replacement costs 3 AP."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-061.htm#section23\">Chat</a></td><td>-</td><td><strong class=\"rule-condition\">If it affects others</strong>, check to use skills</td></tr>",
+      "<tr class=\"alt\"><td></td><td><a class=\"rule-ref\" href=\"core-061.htm#section23\">Chat</a></td><td>-</td><td>Short commands and sentences cost no AP; long speeches use the Use Skill AP costs.</td></tr>",
+      "Chat\n-\nIf it affects others, check to use skills",
+      "Chat\n-\nShort commands and sentences cost no AP; long speeches use the Use Skill AP costs."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td>Cover</td><td>None 0; partial <strong class=\"rule-value\">-10</strong>; Except for breaking away, other actions are seriously distracting <strong class=\"rule-value\">-30</strong></td></tr>",
+      "<tr class=\"alt\"><td>Cover</td><td>No cover 0; partial cover -10; total cover -30.</td></tr>",
+      "Cover\nNone 0; partial -10; Except for breaking away, other actions are seriously distracting -30",
+      "Cover\nNo cover 0; partial cover -10; total cover -30."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td><a class=\"rule-ref\" href=\"core-052.htm#section35\"><strong class=\"stat-str\">Power</strong></a></td><td><strong class=\"stat-ap\">AP</strong><strong class=\"rule-value\"> Consume +1</strong>, every lower than<strong class=\"rule-condition\">Requirements </strong><strong class=\"stat-str\">1 Point Strength</strong><strong class=\"rule-value\">-5</strong></td></tr>",
+      "<tr><td><a class=\"rule-ref\" href=\"core-052.htm#section35\"><strong class=\"stat-str\">Power</strong></a></td><td>For each point below the weapon’s STR requirement: +1 AP to attacks and -5 accuracy.</td></tr>",
+      "Power\nAP Consume +1, every lower thanRequirements 1 Point Strength-5",
+      "Power\nFor each point below the weapon’s STR requirement: +1 AP to attacks and -5 accuracy."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td>Weapon is stable</td><td><a class=\"rule-ref\" href=\"core-052.htm#section35\"><strong class=\"stat-str\">Power</strong></a> <strong class=\"rule-value\">-2</strong>; medium range 0; long range <strong class=\"rule-value\">-10</strong></td></tr>",
+      "<tr><td>Braced Weapon</td><td>STR requirement -2; burst accuracy penalty reduced from -10 to -5.</td></tr>",
+      "Weapon is stable\nPower -2; medium range 0; long range -10",
+      "Braced Weapon\nSTR requirement -2; burst accuracy penalty reduced from -10 to -5."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td>Prone</td><td>right<a class=\"rule-ref\" href=\"core-058.htm#section6\">remote attack</a>Get partial cover; cannot dodge; melee/unarmed <strong class=\"rule-value\">-30</strong></td></tr>",
+      "<tr><td>Prone</td><td>Partial cover against ranged attacks from at least 10 m (5 hexes); melee/unarmed attacks against a prone target +10. A prone attacker suffers -30 to melee/unarmed, cannot dodge, and may shoot as braced.</td></tr>",
+      "Prone\nrightremote attackGet partial cover; cannot dodge; melee/unarmed -30",
+      "Prone\nPartial cover against ranged attacks from at least 10 m (5 hexes); melee/unarmed attacks against a prone target +10. A prone attacker suffers -30 to melee/unarmed, cannot dodge, and may shoot as braced."
+    ],
+    [
+      "core-078.htm",
+      "<tr class=\"alt\"><td><a class=\"rule-ref\" href=\"core-052.htm#section49\">Siege</a></td><td><strong class=\"rule-condition\">If adjacent to allies and attacking the same target</strong>, melee/unarmed <strong class=\"rule-value\">+10</strong></td></tr>",
+      "<tr class=\"alt\"><td><a class=\"rule-ref\" href=\"core-052.htm#section49\">Siege</a></td><td>With at least one ally adjacent to the same target in melee, qualifying allies gain +10 to melee/unarmed rolls.</td></tr>",
+      "Siege\nIf adjacent to allies and attacking the same target, melee/unarmed +10",
+      "Siege\nWith at least one ally adjacent to the same target in melee, qualifying allies gain +10 to melee/unarmed rolls."
+    ],
+    [
+      "core-078.htm",
+      "<tr><td>Grappled</td><td>Unable<a class=\"rule-ref\" href=\"core-061.htm#section0\">Items used</a>column;<strong class=\"rule-risk\">Can only perform mobile grapple actions</strong></td></tr>",
+      "<tr><td>Grappled</td><td>Cannot ready items or weapons from inventory. Movement requires Move Grapple.</td></tr>",
+      "Grappled\nUnableItems usedcolumn;Can only perform mobile grapple actions",
+      "Grappled\nCannot ready items or weapons from inventory. Movement requires Move Grapple."
+    ],
+    [
+      "core-078.htm",
+      "<a id=\"block0\"></a><table>",
+      "<p>Updated against the English rules text. Where the reference conflicts with the body rules, the body takes precedence. Charging: print pp. 100–101 (PDF pp. 101–102).</p><a id=\"block0\"></a><table>",
+      "Category\nName\nConsumption\nRemarks",
+      "Updated against the English rules text. Where the reference conflicts with the body rules, the body takes precedence. Charging: print pp. 100–101 (PDF pp. 101–102).\nCategory\nName\nConsumption\nRemarks"
+    ],
+    [
+      "core-057.htm",
+      "Thrash: Target is stunned",
+      "Pummel: Target is Dazed",
+      "Thrash: Target is stunned",
+      "Pummel: Target is Dazed"
+    ],
+    [
+      "core-057.htm",
+      "Unable to cross rough terrain or charge while prone",
+      "Charging is not allowed through difficult terrain or while crawling",
+      "Unable to cross rough terrain or charge while prone",
+      "Charging is not allowed through difficult terrain or while crawling"
+    ]
+  ]
+}

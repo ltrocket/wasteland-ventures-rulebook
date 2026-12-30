@@ -30,6 +30,19 @@ function references(zh) {
 const updates = [
   {
     date:'2026-12-30', version:'1.0.7',
+    zh:['战斗速查表按正文同步（热修复）',
+      '<p>采用英文核心规则正文作为裁定依据。<a href="core-078.htm">战斗速查表</a>是旧版摘要，冲突时以正文为准。</p>',
+      '<p><a href="core-057.htm#section20">冲锋</a>恢复至少直线接近目标 12 米（6 格）的要求，并列出精准 +15、力量伤害骰 3–6 生效、猛击击退及痛击眩晕四选一。移除旧表的 +10、伤害骰 4–6、对手命中 +5。依据原书第 100–101 页（PDF 第 101–102 页），旧表原书第 129 页（PDF 第 130 页）。</p>',
+      '<p>同步飞行、冲刺、起身、助跑跳远、撤退。助跑跳远的正文公式与示例本身存在 1 AP 差异，已单独提示 GM 裁定。依据原书第 100–101 页（PDF 第 101–102 页）。</p>',
+      '<p>补充施法检定与失败消耗规则，依据原书第 103、114–115 页（PDF 第 104、115–116 页）。同步力量需求、架枪、俯卧、围攻、擒抱，依据原书第 95–96 页（PDF 第 96–97 页）。同步使用物品、装备或更换武器、物品功能、丢弃武器与交谈，依据原书第 108–109 页（PDF 第 109–110 页）。</p>',
+      '<p>中英文速查表同步修改；原书中的会话、回合和使用次数限制保持不变。</p>'],
+    en:['Combat quick reference aligned with the body rules (hotfix)',
+      '<p>The English body text takes precedence over the older <a href="core-078.htm">combat quick reference</a>.</p>',
+      '<p><a href="core-057.htm#section20">Charging</a>: restored the 12 m approach and four alternative benefits; removed the outdated +10, 4–6 damage dice, and opponent +5. Core Rules print pp. 100–101 (PDF pp. 101–102); old reference print p. 129 (PDF p. 130).</p>',
+      '<p>Also aligned flight, sprinting, standing, running-start jumping, withdrawing, spellcasting, STR requirements, bracing, prone, gang-up, grapple, item and weapon actions, and talking. Sources: print pp. 95–96, 100–101, 103, 108–109, 114–115 (PDF pp. 96–97, 101–102, 104, 109–110, 115–116). The jumping formula differs from its own example by 1 AP; GM adjudication is noted. Session, round and use limits remain unchanged.</p>']
+  },
+  {
+    date:'2026-12-30', version:'1.0.7',
     zh:['中文规则勘误与原文索引',
       '<p><a href="core-010.htm">角色过往</a>中，牧师和学者的 MEWs 更正为魔法能量武器。幸运的永久变化会小幅影响所有技能，原文没有限定为降低。</p>',
       '<p><a href="core-058.htm">战斗施法</a>和<a href="core-071.htm">法术特性</a>统一使用奇术和疲劳值。战斗或类似情境下施法须作奇术检定。战斗外能从容施法且法术无需对抗检定时，可略过奇术检定。</p>',
